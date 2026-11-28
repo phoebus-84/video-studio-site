@@ -5,7 +5,7 @@ description: "What %product% does not do yet, what it does only partly, what cha
 # What does not work yet
 
 This page is the project's own review of itself, rewritten for someone
-deciding whether to install it. It is dated: **20 November 2026**, against
+deciding whether to install it. It is dated: **28 November 2026**, against
 the main branch, which is release 0.2.0 and what was merged after it. The
 [changelog](./changelog) says what moved, release by release.
 
@@ -52,12 +52,15 @@ says what is rendering; it is not queued.
 ## Few providers, added by hand
 
 Generation goes through a short list chosen on purpose: fal.ai for images,
-video clips, 3D models and their skeletons, OpenAI for images, Qwen3-TTS for speech on your own
-machine or through a ComfyUI server, ElevenLabs for speech and word alignment. Adding a provider
+video clips (MiniMax H3, Wan 2.2), 3D models and their skeletons, OpenAI for images, Qwen3-TTS for speech on your own
+machine or through a ComfyUI server, ElevenLabs for speech and word alignment. Adding a service
 touches several files; there is no one-file plug-in.
 
-ComfyUI is used for speech only. Images and video through your own ComfyUI
-are not built.
+Your own ComfyUI server is the exception: any workflow written down as a template, with its
+inputs and outputs, runs through the studio's tools without new code. Three are built in and
+were run on a real server (Z-Image Turbo, FLUX.2 [klein], Wan 2.2 TI2V); the music one
+(ACE-Step) has not been run yet. A workflow whose nodes or models the server lacks is refused
+before it starts, with what is missing.
 
 ## A generated character has no face, and touches nothing
 
@@ -116,7 +119,9 @@ person, by ear, and nobody has judged the examples that way.
 
 The engine has oscillators and noise: no piano, no drum kit, no sampled
 instrument unless the recording is already in your workspace. Rendering
-needs a Chrome on the machine.
+needs a Chrome on the machine. A cue can instead be generated with a music
+model through ComfyUI, licensed or supplied; that route has the receipt but
+not the measurements.
 
 ## Receipts are assembled by hand
 

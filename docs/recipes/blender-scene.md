@@ -11,14 +11,18 @@ and a render. The scene is the deliverable; the video is one view of it.
 
 ## Ingredients
 
-- Blender 4.2 to 4.x, or 5.2.x, installed. `pva_blender_probe` says which
-  one the studio found; it does not substitute another renderer.
+- Blender 4.2 to 4.x, or 5.2.x, installed — here, or on another machine
+  declared with the `blender` role in `library/.render/machines.json`
+  ([your other machines](../running#your-other-machines)). `pva_blender_probe`
+  says which one the studio found; it does not substitute another renderer.
 - %product% installed and an agent connected ([quick start](../quick-start)).
 - A reference for the technique or the look, and what you want to be able to
   change afterwards.
 
-**Costs:** the agent's model usage and your machine's time. This route makes
-no paid API calls. A Cycles render of a long shot can take hours.
+**Costs:** the agent's model usage and your machines' time. This route makes
+no paid API calls. A Cycles render of a long shot can take hours; on a
+declared `blender` machine the scene and the files it names go there once, by
+content, and the frames come back checked byte for byte.
 
 ## 1. Ask for a scene, not a video
 

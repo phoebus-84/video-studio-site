@@ -4,7 +4,7 @@ description: "Understand the %product% workflow: an agent, specialised media too
 ---
 # A studio, not a single model.
 
-%product% makes agent-made video repeatable and correctable: episode twenty as good as episode one, and a fix at second 47 that leaves everything else alone. This page says how; [the limits](./limits) say where it stops.
+%product% is a film production studio that lives in your terminal. It writes, casts, shoots, scores and cuts — a single film or a series of a hundred episodes — and keeps every take, decision and licence in files you own. This page says how the parts fit; [the limits](./limits) say where each one stops today.
 
 %product% coordinates the work between an idea and a finished video. An AI agent helps make creative decisions and operates specialised tools; a deterministic runtime tracks production state.
 
@@ -32,6 +32,9 @@ You can make a one-off film, or develop a channel with an agent over several con
 | Channel | Audience, world, tone, recurring cast and source standards | The creative brief, shared assets and working rules |
 | Series | A recurring product with its own structure and visual grammar | The tested format, production procedure and versioned implementation |
 | Episode | A new subject, argument, performance and edit | Its research, script/spec, selected sources and review history |
+| Film | A self-contained work: treatment, bible, screenplay, cast and locations | Its scenes and shots, each with its own cut and render, and the film’s cut above them |
+
+A **film** stands on its own rather than inside a series. It is produced at three levels — the film, each scene, each shot — and each level has its own cut, edited in the browser studio’s cut editor, and its own render. Change one shot and only that shot, and the joins above it, are rendered again. [A film from the footage you have →](./recipes/existing-media)
 
 That preparation is why a later prompt can be brief. In *Poesie al museo*, asking for *Il sabato del villaggio* as both a vertical recital and a full lesson refers to two established series. The agent can prepare the shared poem material once, then make two distinct treatments. It has not invented the museum, its cast and its formats in that single exchange.
 
@@ -53,7 +56,11 @@ If you have a look in mind, name it. A ready-made style — a woodblock print, a
 
 Use existing images and recordings when they already work. Add generated media when it serves the project. A scene can come from Blender, a licensed archive, generated imagery or footage you shot yourself.
 
-Music and designed sound can be made the same way, with no service: the agent [writes them as code](./recipes/music-in-code), your machine renders them, and each render comes with the measurements the agent mixes by, because it cannot hear.
+Generation runs where you choose. Pictures and video can come from a service (fal, with MiniMax H3 for video; Codex against a ChatGPT plan for pictures) or from your own GPU: any ComfyUI workflow written down with its inputs and outputs runs through the same tools, with Z-Image Turbo, FLUX.2 [klein] and Wan 2.2 built in. Whatever made a file, its receipt says so — workflow, model, seed, cost or GPU time.
+
+Characters are records with forms: a drawing, a puppet, sprites, a voice, or a 3D model made from one picture, given a skeleton, posed, moved and filmed on a set. [A character people recognise →](./recipes/create-a-character)
+
+Music and designed sound can be made the same way, with no service: the agent [writes them as code](./recipes/music-in-code), your machine renders them, and each render comes with the measurements the agent mixes by, because it cannot hear. A cue can also be generated with a music model through ComfyUI, licensed, or supplied; it goes on the cut’s music track like any other.
 
 Providers are explicit choices. Missing software, credentials or capabilities are reported; the system should not silently choose a cheaper or different substitute.
 
@@ -68,6 +75,8 @@ Human review gates require an operator decision. The agent may request approval;
 ### Render, then verify
 
 The studio renders episode timelines with Remotion and uses FFmpeg for media processing and audio normalisation. Reusable composition packages are also available independently.
+
+Rendering does not have to happen on the machine you are typing on. Declare your other machines once in `library/.render/machines.json` — how SSH reaches each and what each is for (`remotion`, `blender`, `comfyui`, heavy CPU or GPU work) — and the tools route by it: a render goes to the engine it prefers, Blender runs where Blender is installed, ComfyUI holds the GPU’s lock. The code goes by `git push`, the files once by content, and the output comes back checked byte for byte. [Your other machines →](./running#your-other-machines)
 
 Review the actual deliverable: decode, dimensions, duration, sound, text and pacing. A technically valid file can still be a weak film.
 
@@ -110,7 +119,7 @@ This is versioned collaboration, not real-time cloud co-editing. Repository perm
 
 The application, files, graphics and composition can run on your machine. Cloud providers receive the inputs you send them. Agent conversations also use your chosen model provider.
 
-Local MLX narration needs Apple Silicon and its own worker. Blender needs a supported local installation. Cloud generation needs credentials and may incur charges.
+Local narration runs with MLX on Apple Silicon, or with PyTorch on CPU, CUDA or ROCm, in its own worker; a ComfyUI server can speak too, with voices designed from a description. Blender needs a supported installation, here or on a machine you declared. Cloud generation needs credentials and may incur charges.
 
 Before sending sensitive footage, voices or documents to a provider, check its terms and your permissions.
 

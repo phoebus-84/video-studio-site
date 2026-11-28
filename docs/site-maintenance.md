@@ -77,6 +77,32 @@ the entire film. Distribution does not change V006’s review-candidate status.
 Future selections, including silent excerpts, still require a rights check.
 :::
 
+## The hero film, the editor demo and the loops
+
+Five more files live in `docs/public/showcase/`, out of Git like the previews,
+and `theme/media.data.ts` says at build time which of them are present:
+
+| File | What it is | Without it |
+|---|---|---|
+| `meet-sergio.mp4`, `.jpg`, `.vtt` | The 2 min 19 s film the studio made of itself, played with sound from the home | No “Watch the film” button |
+| `meet-sergio-loop.mp4` | A silent 26-second reel of shots from films made with the studio, under the home’s title | The first still stays |
+| `cut-editor.mp4`, `.jpg`, `.vtt` | The 95-second screen demo of the cut editor, on the Studio page | A screenshot of the cut, and a line saying the film is missing |
+| `clips/<still>.mp4` | Silent loops that play over a chapter’s still | The still |
+
+They are made from the library’s `meet-sergio` and `cut-editor-demo` films with
+FFmpeg (H.264, faststart, loops without sound). They are **not yet in the
+public preview bundle**: until a release carries them, the public site shows
+the fallbacks above. A loop never plays for a visitor who asked for reduced
+motion. Meet Sergio carries stock footage under CC BY 4.0 and CC BY-SA 4.0
+(Rick Hoppmann; Franklin Rainier, via Wikimedia Commons), NASA footage in the
+public domain and CC0 sounds; its credits go with it when it is published.
+
+To retake the studio screenshots, run the studio and then, for example:
+
+```bash
+STUDIO_URL=http://localhost:5173/ node tools/capture-studio.mjs board.png '[{"click":"Light Hours"}]'
+```
+
 ## Technical reference snapshot
 
 Technical source documentation stays with the application. This repository
@@ -114,7 +140,9 @@ library-name boundary check no longer needs to exempt marketing examples.
 
 | Surface | Website source |
 |---|---|
-| Homepage | `docs/.vitepress/theme/components/HomePage.vue` |
+| Homepage | `HomePage.vue`, the hero in `HeroReel.vue` |
+| The five chapters | `theme/chapters.mjs` (order, titles, pictures); one page each: `TheStudioPage.vue`, `CharactersPage.vue`, `FilmsSeriesPage.vue`, `CrewPage.vue`, `LotPage.vue`; shared `ChapterHero.vue`, `NextChapter.vue`, `Frame.vue`, `Screening.vue` |
+| Stills and studio screenshots | `docs/public/stills/` (frames from films made with the studio), `docs/public/studio/` (screenshots of the real browser studio, taken with `tools/capture-studio.mjs`) |
 | Films and their receipts | `ExamplesPage.vue`, `FilmReceipt.vue` and `docs/showcase.mjs` |
 | The product's name | `docs/.vitepress/theme/brand.mjs`; site-owned Markdown writes `%product%` |
 | Limits, comparison, benchmark, licence | `docs/limits.md`, `docs/compare.md`, `docs/retake.md`, `docs/licence.md` |

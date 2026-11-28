@@ -6,6 +6,8 @@ import { brand } from '../../docs/.vitepress/theme/brand.mjs';
 import { ownedPath } from '../sync-reference.mjs';
 
 const read = path => readFile(new URL('../../' + path, import.meta.url), 'utf8');
+const component = name => read(`docs/.vitepress/theme/components/${name}.vue`);
+const chapterPages = ['TheStudioPage', 'CharactersPage', 'FilmsSeriesPage', 'CrewPage', 'LotPage'];
 
 test('what a visitor reads about a film is about the film, not about which file was selected', () => {
   // Version bookkeeping lives in sourceVersion, source and status; prose that says
@@ -40,7 +42,7 @@ test('the product is named in one place', async () => {
   const config = await read('docs/.vitepress/config.mts');
   assert.match(config, /title: brand\.name/);
   assert.match(config, /siteTitle: brand\.name/);
-  const owned = ['docs/index.md', 'docs/examples.md', 'docs/quick-start.md', 'docs/how-it-works.md', 'docs/collaboration.md',
+  const owned = ['docs/index.md', 'docs/examples.md', 'docs/the-studio.md', 'docs/characters-and-locations.md', 'docs/films-series-style.md', 'docs/the-crew.md', 'docs/the-lot.md', 'docs/quick-start.md', 'docs/how-it-works.md', 'docs/collaboration.md',
     'docs/limits.md', 'docs/compare.md', 'docs/retake.md', 'docs/licence.md', 'docs/correction-shown.md',
     ...(await readdir(new URL('../../docs/recipes/', import.meta.url))).map(file => 'docs/recipes/' + file)];
   for (const path of owned) {
@@ -48,25 +50,70 @@ test('the product is named in one place', async () => {
     const text = await read(path);
     assert.doesNotMatch(text, new RegExp(`\\b${brand.name}\\b`), path + ' writes the name as %product%');
   }
-  for (const path of ['HomePage.vue', 'SiteFooter.vue', 'ExamplesPage.vue', 'RecipesPage.vue']) {
+  for (const path of ['HomePage.vue', 'HeroReel.vue', 'SiteFooter.vue', 'ExamplesPage.vue', 'RecipesPage.vue', ...chapterPages.map(name => name + '.vue')]) {
     const text = await read('docs/.vitepress/theme/components/' + path);
     assert.doesNotMatch(text, new RegExp(`>[^<{]*\\b${brand.name}\\b`), path + ' takes the name from brand.mjs');
   }
 });
 
-test('the first page keeps the plan’s order and promises nothing that is not built', async () => {
+test('the first page opens on the film, then the five chapters, the films and the install', async () => {
   const home = await read('docs/.vitepress/theme/components/HomePage.vue');
-  const order = ['Make episode twenty', 'Fix second 47.', 'A production house,', 'Three receipts.', 'The same character, every episode.',
-    'You keep the studio.', 'When you should use', 'Your first render'];
+  const hero = await component('HeroReel');
+  assert.match(hero, /Meet <em>\{\{ brand\.name \}\}\.<\/em>/);
+  assert.match(hero, /meet-sergio-loop\.mp4/);
+  assert.match(hero, /muted loop playsinline/);
+  assert.match(hero, /prefers-reduced-motion/);
+  const order = ['<HeroReel />', 'A production house', 'v-for="chapter in chapters"', 'Now showing.', 'Your first render'];
   let at = -1;
   for (const phrase of order) {
     const next = home.indexOf(phrase, at + 1);
     assert.ok(next > at, phrase);
     at = next;
   }
-  assert.equal((home.match(/Not built yet\./g) ?? []).length, 2);
-  assert.doesNotMatch(home, /npx create-|first-video|autoplay/);
-  assert.doesNotMatch(home, /\b(?:revolutionary|magic|powerful|seamless|effortless)\b/i);
+  for (const page of ['HomePage', 'HeroReel', ...chapterPages]) {
+    const text = await component(page);
+    assert.doesNotMatch(text, /Not built yet|When you should use|something else\./, page);
+    assert.doesNotMatch(text, /\b(?:revolutionary|magic|powerful|seamless|effortless)\b/i, page);
+    assert.doesNotMatch(text, /npx create-|first-video/, page);
+  }
+});
+
+test('five chapters, each a page with its picture, in the navigation and linked from the first page', async () => {
+  const { chapters, nextChapter } = await import('../../docs/.vitepress/theme/chapters.mjs');
+  assert.deepEqual(chapters.map(c => c.slug), ['the-studio', 'characters-and-locations', 'films-series-style', 'the-crew', 'the-lot']);
+  const config = await read('docs/.vitepress/config.mts');
+  const theme = await read('docs/.vitepress/theme/index.ts');
+  for (const [index, chapter] of chapters.entries()) {
+    const page = await read(`docs/${chapter.slug}.md`);
+    const name = chapterPages[index];
+    assert.match(page, new RegExp(`<${name} />`), chapter.slug);
+    assert.match(theme, new RegExp(`app\\.component\\('${name}', ${name}\\)`), name);
+    assert.ok(config.includes(`link: "/${chapter.slug}"`), chapter.slug + ' is in the navigation');
+    assert.match(await component(name), new RegExp(`<NextChapter slug="${chapter.slug}" />`), name);
+    const [kind, file] = chapter.still.includes(':') ? chapter.still.split(':') : ['stills', chapter.still];
+    await read(`docs/public/${kind}/${file}.jpg`);
+    assert.ok(chapter.alt.length > 20, chapter.slug + ' describes its picture');
+  }
+  assert.equal(nextChapter('the-lot').slug, 'the-studio');
+  assert.doesNotMatch(config, /\{ text: "Limits", link: "\/limits" \},\n\s+\{ text: "Changelog"/, 'limits live in the documentation, not the top navigation');
+});
+
+test('every picture a chapter names is committed, and every film it plays has a still to fall back on', async () => {
+  const names = new Set();
+  for (const page of ['HomePage', ...chapterPages]) {
+    const text = await component(page);
+    for (const [, a, b] of text.matchAll(/\bstill: '([a-z0-9:-]+)'|(?<!:)\bstill="([a-z0-9:-]+)"/g)) names.add(a ?? b);
+  }
+  assert.ok(names.size > 20, 'found the pictures');
+  for (const still of names) {
+    const [kind, file] = still.includes(':') ? still.split(':') : ['stills', still];
+    await read(`docs/public/${kind}/${file}.jpg`);
+  }
+  const frame = await component('Frame');
+  assert.match(frame, /media\.clips\.includes\(props\.clip\)/, 'a loop plays only where the build has it');
+  assert.match(frame, /prefers-reduced-motion/);
+  const screening = await component('Screening');
+  assert.match(screening, /This build does not include the film\./);
 });
 
 test('the benchmark page is a specification and the comparison is dated and sourced', async () => {
@@ -111,17 +158,13 @@ test('recipes name real tools and say where they go wrong', async () => {
 });
 
 test('a generated 3D model is shown with the skeleton it can be given, the motion it plays and the shot it is filmed in', async () => {
-  const home = await read('docs/.vitepress/theme/components/HomePage.vue');
-  assert.match(home, /<ModelStrip \/>/);
-  assert.match(home, /<RigStrip show="poses" \/>/);
-  assert.match(home, /all six passed the check at rest/);
-  assert.match(home, /Then it moves\. Then it is filmed\./);
-  assert.match(home, /<ShotFilm \/>/);
-  assert.match(home, /Then two of them, in a place\./);
-  assert.match(home, /<ShotFilm show="meeting" \/>/);
-  assert.match(home, /Not built yet\.<\/b> A face, and touch/);
-  assert.doesNotMatch(home, /Motion you ask for|placing it in a shot is still a Blender script|a second character beside it, is still a Blender scene/);
-  assert.doesNotMatch(home, /statue until rigging and motion exist/);
+  const page = await component('CharactersPage');
+  assert.match(page, /<ModelStrip \/>/);
+  assert.match(page, /<RigStrip show="poses" \/>/);
+  assert.match(page, /Then it moves, and it is filmed/);
+  assert.match(page, /<ShotFilm \/>/);
+  assert.match(page, /<ShotFilm show="meeting" \/>/);
+  assert.match(page, /World Labs Atlas/);
   const recipe = await read('docs/recipes/create-a-character.md');
   assert.match(recipe, /pva_generate_model/);
   assert.match(recipe, /No skeleton, no motion/);
@@ -153,7 +196,6 @@ test('a generated 3D model is shown with the skeleton it can be given, the motio
   assert.match(limits, /A generated character has no face, and touches nothing/);
   assert.match(limits, /no contact between a body and the set/);
   assert.doesNotMatch(limits, /barely moves|no motion from\s+words|Whether\s+a model's textures come back intact|acts alone|A release in one step/);
-  assert.match(home, /#a-generated-character-has-no-face-and-touches-nothing/);
   assert.doesNotMatch(limits, /Rigging and motion are named in the design and not built/);
   assert.doesNotMatch(limits, /returns to the pose it was rigged in|It needs a standing clip|and\s+nothing corrects it/);
   assert.match(limits, /nothing keeps the hand out/);
@@ -168,11 +210,10 @@ test('a generated 3D model is shown with the skeleton it can be given, the motio
 });
 
 test('music written as code is shown with a piece, its measurements and what nobody has judged', async () => {
-  const home = await read('docs/.vitepress/theme/components/HomePage.vue');
-  assert.match(home, /The score is a text file/);
-  assert.match(home, /The agent cannot hear/);
-  assert.match(home, /\/proof\/sting\.mp3/);
-  assert.match(home, /Music here is procedural/);
+  const page = await component('CrewPage');
+  assert.match(page, /The score is<br><em>a text file/);
+  assert.match(page, /\/proof\/sting\.mp3/);
+  assert.match(page, /Strudel/);
   await read('docs/public/proof/sting.mp3');
   const recipe = await read('docs/recipes/music-in-code.md');
   for (const tool of ['pva_music_check', 'pva_music_render', 'pva_music']) assert.ok(recipe.includes(tool), tool);
@@ -197,14 +238,11 @@ test('no site-owned page names a media file from the root: the site is served un
   for (const file of pages) assert.doesNotMatch(await read(file), /<(?:audio|video|source|img)\b[^>]*\s(?:src|poster)="\//, file);
 });
 
-test('what changed lately is on the home page and in the navigation, and points at the imported changelog', async () => {
-  const home = await read('docs/.vitepress/theme/components/HomePage.vue');
-  assert.match(home, /id="lately-title"/);
-  assert.match(home, /withBase\('\/changelog'\)/);
+test('what changed is in the documentation and the footer, and points at the imported changelog', async () => {
+  assert.match(await component('SiteFooter'), /withBase\('\/changelog'\)/);
   assert.match(await read('docs/.vitepress/config.mts'), /\{ text: "Changelog", link: "\/changelog" \}/);
   const changelog = await read('docs/changelog.md');
-  for (const entry of ['Music written as code', 'A skeleton for a 3D model', 'A rig posed and looked at', 'Motion for a rig', 'A rigged character, filmed', 'released as a character\'s form in one step', 'Characters in one picture, and in a place']) assert.ok(changelog.includes(entry), entry);
-  for (const entry of ['A character that stands, and a hand found in its head', 'Characters in one picture, and in a place', 'A rig released as a character’s form in one step', 'A rigged character, filmed', 'Motion for a rig, three ways']) assert.ok(home.includes(entry), entry);
+  for (const entry of ['Music written as code', 'A skeleton for a 3D model', 'A rig posed and looked at', 'Motion for a rig', 'A rigged character, filmed', 'released as a character\'s form in one step', 'Characters in one picture, and in a place', 'Style templates', 'Your other machines, declared once', 'Any ComfyUI workflow']) assert.ok(changelog.includes(entry), entry);
 });
 
 test('the old name is gone from every tracked file, the imported reference included, outside the GitHub addresses that have to work', async () => {

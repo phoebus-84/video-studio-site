@@ -1,11 +1,13 @@
 # Documentation
 
-Everything is here, in one place.
+Everything is here, in one place. For the tour rather than the manual, start with the five chapters: [the Studio](./the-studio), [Characters & Locations](./characters-and-locations), [Films, Series & Style](./films-series-style), [the Crew](./the-crew) and [the Lot](./the-lot).
 
 ## Start
 
 | Document | What it answers |
 |---|---|
+| [Quick start](./quick-start) | What is the shortest route to a first render? |
+| [How it works](./how-it-works) | How do the agent, the tools, the library and the runtime fit together? |
 | [Install and composition](./install) | How do I install this, and choose which pieces are wired? |
 | [Collaboration, Git and S3](./collaboration) | How do we version a channel, share media and continue work on another machine? |
 | [Running the agent](./running) | How do I actually run it? |
@@ -72,6 +74,7 @@ The product. Depends on `packages/`. All studio-specific integration lives here.
 | [episode](./studio/episode) | An episode on disk, produced: timeline built or compiled, checked, rendered |
 | [film](./studio/film) | A film on disk, produced: scenes and shots, footage, a cut at each level assembled, checked and rendered |
 | [cast](./studio/cast) | Characters on disk: who they are, the forms they take, and a production's cast pinned to what it wears |
+| [style](./studio/style) | Style templates: optional, parametric looks applied to a channel, series, film or scene, pinned by what reads them |
 | [runtime](./studio/runtime) | Snapshots, leases, staleness, journal, policy |
 | [pipelines](./studio/pipelines) | Built-in pipeline manifests |
 | [agent](./studio/agent) | The executive-producer package: a Pi extension, served to Claude Code over MCP |
@@ -114,6 +117,13 @@ the current code:
 | [0047](./adr/0047-audio-edits-are-recipes) | Audio edits are recipes: cut on words, mixed, mastered, reproducible |
 | [0048](./adr/0048-tools-written-once-served-to-any-harness) | The agent's tools are written once, for Pi, and served to other harnesses over MCP |
 | [0049](./adr/0049-channel-media-use-a-content-addressed-s3-remote) | Channel media use a content-addressed S3-compatible remote |
+| [0050](./adr/0050-a-film-is-produced-at-three-levels) | A film is produced at three levels, each with its own cut and renders |
+| [0051](./adr/0051-portable-qwen-inference) | Local speech runs on MLX, CPU, CUDA or ROCm behind the same worker |
+| [0052](./adr/0052-a-character-is-a-record-and-takes-any-form) | A character is a record, and takes any form |
+| [0053](./adr/0053-music-is-code-rendered-offline) | Music is Strudel code, rendered offline by the engine the studio plays it with |
+| [0054](./adr/0054-styles-are-optional-parametric-templates) | Styles are optional, parametric templates |
+| [0055](./adr/0055-comfyui-is-a-generic-local-generation-backend) | ComfyUI is a generic local generation backend; generated music is a source of its own |
+| [0056](./adr/0056-machines-are-declared-once) | The operator's machines are declared once, and the tools route by them |
 
 ADR-0022 (independent repositories per module) is superseded by 0032.
 ADR-0009 (FFmpeg compiles a typed edit timeline) is superseded by 0034.

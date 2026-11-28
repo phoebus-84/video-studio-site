@@ -5,8 +5,8 @@ import { showcase } from '../docs/showcase.mjs';
 import { recipes, recipePhases } from '../docs/.vitepress/theme/recipes.mjs';
 import { brand } from '../docs/.vitepress/theme/brand.mjs';
 import publication from '../data/public-media.json' with { type: 'json' };
+import { chapters } from '../docs/.vitepress/theme/chapters.mjs';
 const releaseUrl = `https://github.com/${publication.repository}/releases/download/${publication.release}/`;
-const featured = showcase.filter(p => p.featured);
 const base=process.env.SITE_URL || 'http://127.0.0.1:4173/';
 const folder=process.cwd()+'/.impeccable/review';
 await mkdir(folder,{recursive:true});
@@ -23,48 +23,59 @@ const overflow=async(label)=>{assert.ok(await page.evaluate(()=>document.documen
 await writeFile(folder+'/browser-results.json',JSON.stringify({passed:false,completed:false,startedAt:new Date().toISOString()},null,2));
 try {
  await go();
- await page.getByRole('heading',{name:/Make episode twenty.*as good as.*episode one/}).waitFor();
+ await page.getByRole('heading',{name:new RegExp('Meet\\s+'+brand.name)}).waitFor();
  assert.match(await page.title(), new RegExp('^'+brand.name+' — '));
- assert.equal(await page.locator('.screening video').count(),1,'Prepare showcase media with npm run media:prepare before the full browser smoke test.');
+ assert.equal(await page.locator('.hero video').count(),1,'Prepare the showcase media (see site maintenance) before the full browser smoke test.');
+ assert.equal(await page.locator('.hero video').evaluate(v=>v.muted&&v.loop&&v.autoplay),true,'the reel under the title is a silent loop');
  await overflow('desktop home');
  await page.screenshot({path:folder+'/desktop.png',fullPage:true});
  await page.screenshot({path:folder+'/desktop-top.png'});
  const homeLinks=await page.locator('.site-page a[href]').evaluateAll(links=>links.map(l=>l.href));
  for(const href of [...new Set(homeLinks)])if(href.startsWith(base)&&!href.includes('#')){const res=await context.request.get(href);assert.equal(res.status(),200,href);}
- await page.locator('.programme button').nth(1).click();
- await expect(page.locator('.screening video')).toHaveAttribute('src', new RegExp(featured[1].id));
- await page.locator('.screening .play-button').click();
- await page.waitForFunction(()=>document.querySelector('.screening video').currentTime>0.5);
- await page.locator('.programme button').nth(2).click();
- await expect(page.locator('.screening video')).toHaveAttribute('src', new RegExp(featured[2].id));
- assert.equal(await page.locator('.screening video').evaluate(v=>v.paused),true);
+ // The film the studio made of itself: played with sound in the same place, and closed again.
+ await page.getByRole('button',{name:/Watch the film/}).click();
+ await page.waitForFunction(()=>document.querySelector('.hero-film')?.currentTime>0.5);
+ await expect(page.locator('.hero-film track[kind="captions"]')).toHaveCount(1);
+ await page.getByRole('button',{name:'Close the film'}).click();
+ await expect(page.locator('.hero-film')).toHaveCount(0);
+ // Five chapters, then the films, then the install.
+ await expect(page.locator('.chapter-band')).toHaveCount(chapters.length);
+ for (const [index, chapter] of chapters.entries()) await expect(page.locator('.chapter-band').nth(index)).toHaveAttribute('href', new RegExp(chapter.slug+'$'));
+ await expect(page.locator('.film-strip li')).toHaveCount(showcase.length);
+ await expect(page.locator('.home-page .not-yet')).toHaveCount(0);
  await page.getByRole('button',{name:'Copy Install the studio command'}).click();
  assert.match(await page.evaluate(()=>navigator.clipboard.readText()),/git clone/);
- // The second take is shown as it was rendered: two of six seconds made again.
- await expect(page.locator('.correction .take-strip li')).toHaveCount(6);
- await expect(page.locator('.correction .take-strip li.redone')).toHaveCount(2);
- assert.ok(await page.locator('.correction .take-strip img').evaluateAll(async images=>{await Promise.all(images.map(i=>{i.loading='eager';return i.decode()}));return images.every(i=>i.naturalWidth===480);}),'the stills of the correction are published');
- // Three films, each with a receipt whose first row is its length.
- await expect(page.locator('.film-row')).toHaveCount(3);
- await expect(page.locator('.film-row .receipt')).toHaveCount(3);
- await expect(page.locator('.film-row .receipt dt').first()).toHaveText('Length');
- await expect(page.locator('.home-page .not-yet')).toHaveCount(2);
- // One picture and the model made from it (5 cells), then the rig made from a second picture in five poses (6 cells).
- await expect(page.locator('.cast .model-strip')).toHaveCount(2);
- await expect(page.locator('.cast .model-strip li')).toHaveCount(11);
- await expect(page.locator('.cast .model-strip.cells-6 li')).toHaveCount(6);
- assert.ok(await page.locator('.cast .model-strip img').evaluateAll(async images=>{await Promise.all(images.map(i=>{i.loading='eager';return i.decode()}));return images.every(i=>i.naturalWidth===480);}),'the stills of the generated model and of its rig are published');
- await expect(page.locator('.model-made .not-yet')).toContainText('A face, and touch');
- // The filmed walk: its poster and its file are published, and it is the size it says.
- await expect(page.locator('.cast .shot-film video')).toHaveCount(2);
- assert.ok(await page.locator('.cast .shot-film video').evaluateAll(async videos=>(await Promise.all(videos.map(async video=>{const [film,poster]=await Promise.all([fetch(video.src),fetch(video.poster)]);return film.ok&&film.headers.get('content-type').includes('video')&&poster.ok;}))).every(Boolean)),'the filmed shot and the staged scene are published');
- // Music: the piece's code, a player for it, and no overflow from the code.
+ results.push('Home: the reel, the film played and closed, five chapters in order, six films, clipboard, internal links');
+ // Each chapter: its pictures published, its links answered, its next chapter.
+ const decoded = selector => page.locator(selector).evaluateAll(async images=>{await Promise.all(images.map(i=>{i.loading='eager';return i.decode()}));return images.every(i=>i.naturalWidth>0);});
+ for (const chapter of chapters) {
+  await go(chapter.slug);
+  await expect(page.locator('.ch-hero h1')).toContainText(chapter.title.split(' ')[0]);
+  assert.ok(await decoded('.chapter-page img'), chapter.slug+': every picture is published');
+  const links=await page.locator('.chapter-page a[href]').evaluateAll(links=>links.map(l=>l.href));
+  for(const href of [...new Set(links)])if(href.startsWith(base)&&!href.includes('#')){const res=await context.request.get(href);assert.equal(res.status(),200,href);}
+  await expect(page.locator('.ch-next')).toHaveCount(1);
+  await overflow(chapter.slug);
+  await page.screenshot({path:folder+'/'+chapter.slug+'-desktop.png',fullPage:true});
+ }
+ await go('the-studio');
+ await expect(page.locator('.room')).toHaveCount(8);
+ await page.locator('.screening .play-button').click();
+ await page.waitForFunction(()=>document.querySelector('.screening video').currentTime>0.5);
+ await go('characters-and-locations');
+ await expect(page.locator('.model-strip li')).toHaveCount(11);
+ await expect(page.locator('.shot-film video')).toHaveCount(2);
+ assert.ok(await page.locator('.shot-film video').evaluateAll(async videos=>(await Promise.all(videos.map(async video=>{const [film,poster]=await Promise.all([fetch(video.src),fetch(video.poster)]);return film.ok&&film.headers.get('content-type').includes('video')&&poster.ok;}))).every(Boolean)),'the filmed shot and the staged scene are published');
+ await go('films-series-style');
+ await expect(page.locator('.take-strip li')).toHaveCount(6);
+ await expect(page.locator('.take-strip li.redone')).toHaveCount(2);
+ await go('the-crew');
+ await expect(page.locator('.department')).toHaveCount(6);
  await expect(page.locator('.score .score-code')).toContainText('setcpm(120/4)');
  assert.ok(await page.locator('.score audio').evaluate(async audio=>{const response=await fetch(audio.src);return response.ok&&response.headers.get('content-type').includes('audio');}),'the rendered piece is published');
- // What changed lately, newest first, ending at the changelog.
- await expect(page.locator('.lately-list li')).toHaveCount(7);
- await expect(page.locator('.lately .text-link')).toHaveAttribute('href', /changelog/);
- results.push('Home: programme selectors, video playback/reset, the stills of the correction, three receipts, clipboard, internal links');
+ await go('the-lot');
+ assert.match(await page.locator('.chapter-page').innerText(),/media\.lock\.jsonl/);
+ results.push('Chapters: pictures, internal links, the editor demo played, the model and rig, the second take, the departments and the score, Git and S3');
  await go('examples');
  await page.getByRole('button',{name:'Editable 3D',exact:true}).click();
  assert.equal(await page.locator('.project-feature').count(),1);
@@ -228,7 +239,7 @@ try {
  await go('quick-start');await overflow('mobile quick start');
  await page.screenshot({path:folder+'/quick-start-mobile.png',fullPage:true});
  await page.setViewportSize({width:320,height:720});
- for(const path of ['','examples','recipes/','quick-start','collaboration','architecture','guide','limits','compare','retake','licence','correction-shown',...recipes.map(recipe=>'recipes/'+recipe.slug)]){await go(path);await overflow('320 '+path);}
+ for(const path of ['',...chapters.map(c=>c.slug),'examples','recipes/','quick-start','collaboration','architecture','guide','limits','compare','retake','licence','correction-shown',...recipes.map(recipe=>'recipes/'+recipe.slug)]){await go(path);await overflow('320 '+path);}
  await page.emulateMedia({reducedMotion:'reduce'}); await go();
  assert.equal(await page.evaluate(()=>getComputedStyle(document.documentElement).scrollBehavior),'auto');
  assert.ok(await page.locator('video').evaluateAll(videos=>videos.every(v=>!v.autoplay && v.paused)));
@@ -237,13 +248,14 @@ try {
  assert.deepEqual(errors,[]);assert.deepEqual(bad,[]);
  const failurePage = await context.newPage();
  await failurePage.route('**/showcase/*.mp4',r=>r.abort());
- await failurePage.goto(base,{waitUntil:'networkidle'});
- await failurePage.locator('.screening .play-button').click();
- await failurePage.getByText('The preview could not load.',{exact:true}).waitFor();
+ await failurePage.goto(new URL('examples',base).href,{waitUntil:'networkidle'});
+ await failurePage.locator('.project-feature .play-button').first().click();
+ await failurePage.getByText('The preview could not load.',{exact:true}).first().waitFor();
  await failurePage.unroute('**/showcase/*.mp4');
- await failurePage.getByRole('button',{name:'Try preview again'}).click();
- await failurePage.locator('.screening .play-button').click();
- await failurePage.waitForFunction(()=>document.querySelector('.screening video').currentTime>0.5);
+ await failurePage.getByRole('button',{name:'Try preview again'}).first().click();
+ await failurePage.locator('.project-feature .play-button').first().click();
+ await failurePage.waitForFunction(()=>document.querySelector('.project-feature video').currentTime>0.5);
+ await failurePage.goto(base,{waitUntil:'networkidle'});
  await failurePage.evaluate(()=>Object.defineProperty(navigator,'clipboard',{value:undefined,configurable:true}));
  await failurePage.getByRole('button',{name:'Copy Install the studio command'}).click();
  await failurePage.getByText('Copy unavailable. Select the command and copy it manually.').waitFor();

@@ -31,7 +31,7 @@ test('the operator-selected films lead the programme and retain exact versions',
 });
 
 test('collaboration is prominent and its guide distinguishes Git, media and authority', async () => {
-  const home = await readFile(new URL('../../docs/.vitepress/theme/components/HomePage.vue', import.meta.url), 'utf8');
+  const home = await readFile(new URL('../../docs/.vitepress/theme/components/LotPage.vue', import.meta.url), 'utf8');
   const guide = await readFile(new URL('../../docs/collaboration.md', import.meta.url), 'utf8');
   for (const text of ['Git', 'S3', 'media.lock.jsonl', '/collaboration']) assert.ok(home.includes(text));
   for (const text of ['channel media push', 'channel media pull', '--verify', '--tier all', 'operator HMAC key', 'not a hosted real-time']) assert.ok(guide.includes(text));

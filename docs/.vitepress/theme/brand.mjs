@@ -7,11 +7,11 @@
 // The imported technical reference takes the name from the application.
 export const brand = {
   name: 'Sergio',
-  descriptor: 'a video production studio your agent can run',
+  descriptor: 'a film production studio that lives in your terminal',
   domain: 'sergiostud.io',
   /** The folder a clone is made into, so that no command needs the repository's present name. */
   directory: 'sergio',
   repository: 'https://github.com/phoebus-84/sergio',
   siteRepository: 'https://github.com/phoebus-84/video-studio-site',
-  purpose: 'makes agent-made video repeatable and correctable: episode twenty as good as episode one, and a fix at second 47 that leaves everything else alone.',
+  purpose: 'writes, casts, shoots, scores and cuts films and series with you in the director’s chair, and keeps every take, decision and licence in files you own.',
 };

@@ -24,7 +24,7 @@ sudo apt-get install -y git ffmpeg
 Follow the [mise shell activation instructions](https://mise.jdx.dev/getting-started.html#activate-mise) before continuing. Already managing runtimes? Match `mise.toml`: Node 22, Bun 1.2.0, and Python 3.12 if you use the local voice worker.
 
 ::: info Platform expectations
-The local studio is developed on macOS; JavaScript packages are also checked on Linux CI. The MLX speech worker is **Apple-Silicon-only**. Native Windows setup is not covered by this quick start; use a Linux environment for this path and check each tool’s requirements.
+The local studio is developed on macOS; JavaScript packages are also checked on Linux CI. The local speech worker runs with MLX on Apple Silicon, or with PyTorch on CPU, CUDA or ROCm. Native Windows setup is not covered by this quick start; use a Linux environment for this path and check each tool’s requirements.
 :::
 
 ## 2. Install the workspace
@@ -106,9 +106,15 @@ and ask me to review it before rendering.
 | You want to… | Add next |
 |---|---|
 | Edit your own media | [Existing-media recipe](./recipes/existing-media) |
+| Make a film, scene by scene | [Making a film](./running#making-a-film); its cut opens in the browser studio’s cut editor |
 | Generate illustrations | Configure an image provider and an episode budget; [illustrated-story recipe](./recipes/illustrated-story) |
-| Synthesize speech locally | Apple Silicon, Python 3.12, models and the [voice worker](./running#speech-start-the-voice-worker-first) |
-| Make editable 3D shots | A supported Blender installation; [Blender recipe](./recipes/blender-scene) |
+| Generate on your own GPU | A ComfyUI server; [any workflow on a ComfyUI server](./running#any-workflow-on-a-comfyui-server) |
+| Synthesize speech locally | Python 3.12, models and the [voice worker](./running#speech-start-the-voice-worker-first) (MLX, CPU, CUDA or ROCm) |
+| Give a series its cast | [A character people recognise](./recipes/create-a-character) |
+| Start from a ready-made look | [Make it in a style](./recipes/make-it-in-a-style) |
+| Write the score | A Chrome on the machine; [music written as code](./recipes/music-in-code) |
+| Make editable 3D shots | A supported Blender installation, here or on another machine; [Blender recipe](./recipes/blender-scene) |
+| Render on your other machines | SSH access and `machines.json`; [your other machines](./running#your-other-machines) |
 | Work in the browser studio | The gateway and browser setup in [Running the agent](./running) |
 | Use just the reusable packages | [Profiles and composition](./install#composition) |
 
