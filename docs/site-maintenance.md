@@ -28,9 +28,14 @@ are for the **%product% application**, not this repository.
 ## Prepare selected previews
 
 `docs/showcase.mjs` holds editorial metadata. `tools/prepare-site-media.mjs`
-reads six explicitly selected originals: Lontano v03, Kowloon’s one-hour
-film, JaroMail pixel v4, Nothing Is Only One Thing V006, the underwater Blender
-study and Sonnet 18. Selection is not production approval.
+reads thirteen explicitly selected originals. Eleven are on the Films page,
+in the sections and order `programmes` and each film's `programme` and `order`
+give: Light Hours, Un piccolo riparo, Lontano v03, Il soffione; Julius Caesar,
+La nuvola nel secchio, JaroMail pixel v4, Sonnet 18; Kowloon's one-hour film;
+Meet Sergio and Nine Worlds. Two more — Nothing Is Only One Thing V006 and the
+underwater Blender study — have no programme and are shown only by the recipes
+that name them. Selection is not production approval: none of the seven films
+added on 28 November 2026 has an approval on record yet.
 
 The preview bundle in `docs/public/showcase/` is ignored by Git. A clone
 without it still builds and shows deliberate text fallbacks with recipe links.
@@ -60,8 +65,10 @@ and SHA-256 receipts accompany the videos. Originals are never overwritten.
 
 For the published selection, run `npm run media:restore-public` instead of
 supplying production sources. It verifies the SHA-256-pinned release archive,
-checks the filename allowlist and replaces the preview folder. All six selected
-films, including Nothing Is Only One Thing V006, have public excerpts. The
+checks the filename allowlist and replaces the preview folder. The six films
+of the `showcase-v3` release have public excerpts; the seven added since are
+prepared locally and are not in a release yet, so the public site shows their
+text fallback until one carries them. The
 public archive omits the local review receipts checked by `media:check`. Never make the whole
 library a public folder.
 
@@ -84,7 +91,7 @@ and `theme/media.data.ts` says at build time which of them are present:
 
 | File | What it is | Without it |
 |---|---|---|
-| `meet-sergio.mp4`, `.jpg`, `.vtt` | The 2 min 19 s film the studio made of itself, played with sound from the home | No “Watch the film” button |
+| `meet-sergio-full.mp4`, `.jpg`, `.vtt` | The 2 min 19 s film the studio made of itself, played with sound from the home | No “Watch the film” button |
 | `meet-sergio-loop.mp4` | A silent 26-second reel of shots from films made with the studio, under the home’s title | The first still stays |
 | `cut-editor.mp4`, `.jpg`, `.vtt` | The 95-second screen demo of the cut editor, on the Studio page | A screenshot of the cut, and a line saying the film is missing |
 | `clips/<still>.mp4` | Silent loops that play over a chapter’s still | The still |

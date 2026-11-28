@@ -1,7 +1,7 @@
 import {chromium, expect} from '@playwright/test';
 import {mkdir,writeFile} from 'node:fs/promises';
 import assert from 'node:assert/strict';
-import { showcase } from '../docs/showcase.mjs';
+import { showcase, programmes } from '../docs/showcase.mjs';
 import { recipes, recipePhases } from '../docs/.vitepress/theme/recipes.mjs';
 import { brand } from '../docs/.vitepress/theme/brand.mjs';
 import publication from '../data/public-media.json' with { type: 'json' };
@@ -41,7 +41,7 @@ try {
  // Five chapters, then the films, then the install.
  await expect(page.locator('.chapter-band')).toHaveCount(chapters.length);
  for (const [index, chapter] of chapters.entries()) await expect(page.locator('.chapter-band').nth(index)).toHaveAttribute('href', new RegExp(chapter.slug+'$'));
- await expect(page.locator('.film-strip li')).toHaveCount(showcase.length);
+ await expect(page.locator('.film-strip li')).toHaveCount(showcase.filter(f => f.featured).length);
  await expect(page.locator('.home-page .not-yet')).toHaveCount(0);
  await page.getByRole('button',{name:'Copy Install the studio command'}).click();
  assert.match(await page.evaluate(()=>navigator.clipboard.readText()),/git clone/);
@@ -77,10 +77,11 @@ try {
  assert.match(await page.locator('.chapter-page').innerText(),/media\.lock\.jsonl/);
  results.push('Chapters: pictures, internal links, the editor demo played, the model and rig, the second take, the departments and the score, Git and S3');
  await go('examples');
- await page.getByRole('button',{name:'Editable 3D',exact:true}).click();
- assert.equal(await page.locator('.project-feature').count(),1);
- await page.getByRole('button',{name:'All work',exact:true}).click();
- assert.equal(await page.locator('.project-feature').count(),showcase.length);
+ // The programme: every film given a section, in its section's order, and no film that has none.
+ const onProgramme = programmes.flatMap(section => showcase.filter(f => f.programme === section.id).sort((a, b) => a.order - b.order).map(f => f.id));
+ assert.deepEqual(await page.locator('.project-feature').evaluateAll(rows => rows.map(r => r.id)), onProgramme);
+ await expect(page.locator('#underwater, #nothing-is-only-one-thing')).toHaveCount(0);
+ await expect(page.locator('.films-index a')).toHaveCount(programmes.length);
  await page.screenshot({path:folder+'/examples-desktop.png',fullPage:true});
  await page.locator('.project-feature').first().getByRole('button',{name:/Play/}).click();
  await page.waitForFunction(()=>document.querySelector('.project-feature video').currentTime>0.5);
@@ -89,19 +90,14 @@ try {
  await page.locator('#jaromail .play-button').click();
  await page.waitForFunction(()=>document.querySelector('#jaromail video').textTracks[0]?.cues?.length > 0);
  assert.equal(await page.locator('#jaromail video').evaluate(v=>v.muted),false);
- await page.getByRole('button',{name:'Visual essays',exact:true}).click();
- assert.equal(await page.locator('.project-feature').count(),1);
- await page.locator('#nothing-is-only-one-thing .play-button').click();
- await page.waitForFunction(()=>{const v=document.querySelector('#nothing-is-only-one-thing video');return v.currentTime>1 && v.textTracks[0]?.cues?.length===6;});
- assert.equal(await page.locator('#nothing-is-only-one-thing video').evaluate(v=>v.muted),false);
- await page.locator('#nothing-is-only-one-thing video').evaluate(v=>v.pause());
- await expect(page.locator('#nothing-is-only-one-thing .project-download .button')).toHaveAttribute('href', releaseUrl + publication.items['nothing-is-only-one-thing'].download.asset);
- await page.locator('#nothing-is-only-one-thing summary', {hasText:'Source & credits'}).click();
- await expect(page.locator('#nothing-is-only-one-thing details').last()).toContainText('CC BY-NC-SA; licence version not specified');
- await expect(page.locator('#nothing-is-only-one-thing .publication-note')).toHaveCount(0);
- await page.locator('#nothing-is-only-one-thing').screenshot({path:folder+'/nothing-desktop.png'});
- await page.getByRole('button',{name:'All work',exact:true}).click();
- await expect(page.locator('.project-download .button')).toHaveCount(6);
+ await page.locator('#jaromail video').evaluate(v=>v.pause());
+ await page.locator('#meet-sergio .play-button').click();
+ await page.waitForFunction(()=>{const v=document.querySelector('#meet-sergio video');return v.currentTime>0.5 && v.textTracks[0]?.cues?.length>0;});
+ await page.locator('#meet-sergio video').evaluate(v=>v.pause());
+ await page.locator('#light-hours summary', {hasText:'Source & credits'}).click();
+ await expect(page.locator('#light-hours details').last()).toContainText('The Blue Marble');
+ const downloads = showcase.filter(f => f.programme && publication.items[f.id]?.download);
+ await expect(page.locator('.project-download .button')).toHaveCount(downloads.length);
  for (const link of await page.locator('.project-download .button').all()) {
   const href = await link.getAttribute('href');
   assert.ok(Object.values(publication.items).some(item => item.download && releaseUrl + item.download.asset === href));
@@ -112,7 +108,7 @@ try {
  assert.equal(await page.locator('#sonnet video').evaluate(v=>v.muted),false);
  await expect(page.locator('#sonnet video track')).toHaveAttribute('kind','captions');
  await page.locator('#sonnet video').evaluate(v=>v.pause());
- results.push('Gallery: filters, counts, playback, English captions, six full-film download links and confirmed soundtrack credits');
+ results.push('Films: the programme in its sections and order, playback, English captions, full-film download links and credits');
  await go('recipes/');
  await page.getByRole('searchbox',{name:'Find a recipe'}).fill('blender');
  assert.equal(await page.locator('.recipe-collection .recipe-row').count(),1);
@@ -208,8 +204,7 @@ try {
  await overflow('music recipe');
  results.push('Where it stands: limits, comparison, benchmark specification, changelog, licence and the correction shown');
  await go('examples');
- await expect(page.locator('.project-feature .receipt')).toHaveCount(showcase.length);
- await expect(page.locator('#nothing-is-only-one-thing .project-status')).toContainText('not an approved release');
+ await expect(page.locator('.project-feature .receipt')).toHaveCount(showcase.filter(f => f.programme).length);
  assert.doesNotMatch(await page.locator('#jaromail .project-story dl').first().innerText(), /\bv\d\b|pointer/i, 'no version bookkeeping in what a visitor reads');
  await go('collaboration');
  assert.match(await page.locator('main').innerText(),/S3-compatible/);
@@ -225,8 +220,7 @@ try {
  await page.evaluate(()=>scrollTo(0,0));
  await overflow('mobile examples');
  await page.screenshot({path:folder+'/examples-mobile.png',fullPage:true});
- await page.getByRole('button',{name:'Visual essays',exact:true}).click();
- await page.locator('#nothing-is-only-one-thing').screenshot({path:folder+'/nothing-mobile.png'});
+ await page.locator('#light-hours').screenshot({path:folder+'/light-hours-mobile.png'});
  await overflow('mobile visual essay');
  await go('recipes/');await overflow('mobile recipes');
  await page.screenshot({path:folder+'/recipes-mobile.png',fullPage:true});

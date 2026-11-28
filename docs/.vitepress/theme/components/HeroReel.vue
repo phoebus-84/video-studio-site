@@ -29,9 +29,9 @@ function close() {
       <img :src="withBase('/stills/anime.jpg')" alt="" width="1920" height="1080" fetchpriority="high">
       <video v-if="media.hero.loop && motion && !watching" :src="withBase('/showcase/meet-sergio-loop.mp4')"
         autoplay muted loop playsinline aria-hidden="true" tabindex="-1"></video>
-      <video v-if="watching" ref="film" class="hero-film" :src="withBase('/showcase/meet-sergio.mp4')"
-        :poster="withBase('/showcase/meet-sergio.jpg')" controls playsinline :aria-label="'Meet ' + brand.name + ', the film'" @keydown.esc="close">
-        <track v-if="media.hero.captions" kind="captions" :src="withBase('/showcase/meet-sergio.vtt')" srclang="en" label="English">
+      <video v-if="watching" ref="film" class="hero-film" :src="withBase('/showcase/meet-sergio-full.mp4')"
+        :poster="withBase('/showcase/meet-sergio-full.jpg')" controls playsinline :aria-label="'Meet ' + brand.name + ', the film'" @keydown.esc="close">
+        <track v-if="media.hero.captions" kind="captions" :src="withBase('/showcase/meet-sergio-full.vtt')" srclang="en" label="English">
       </video>
     </div>
     <div v-if="!watching" class="hero-copy">

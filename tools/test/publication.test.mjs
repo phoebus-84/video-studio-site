@@ -27,6 +27,10 @@ test('public selection records soundtrack permission and pins every full downloa
     assert.ok(item.download.duration >= showcase.find(p => p.id === id).duration);
     assert.equal(item.download.hasAudio, showcase.find(p => p.id === id).hasAudio);
   }
+  for (const [id, item] of Object.entries(policy.items)) {
+    // A pending preview is never in the released archive, or the restore would refuse it as incomplete.
+    if (item.pending) assert.ok(item.preview === false && !item.download && item.reason, id);
+  }
   assert.ok(policy.items['ambient-kowloon'].download.duration >= 3600);
   assert.equal(policy.items.sonnet.download.asset, 'sonnet-full.mp4');
   assert.match(policy.items.sonnet.download.edition, /original sound/);

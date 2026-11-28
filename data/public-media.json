@@ -6,6 +6,41 @@
     "sha256": "c76fd3f30ed4f9e5fef725ec50c6cb9977aa19288742df3e45f504d8a2bde59e"
   },
   "items": {
+    "light-hours": {
+      "preview": false,
+      "pending": true,
+      "reason": "Its preview arrives with the next media release."
+    },
+    "un-piccolo-riparo": {
+      "preview": false,
+      "pending": true,
+      "reason": "Its preview arrives with the next media release."
+    },
+    "il-soffione": {
+      "preview": false,
+      "pending": true,
+      "reason": "Its preview arrives with the next media release."
+    },
+    "giulio-cesare": {
+      "preview": false,
+      "pending": true,
+      "reason": "Its preview arrives with the next media release."
+    },
+    "la-nuvola-nel-secchio": {
+      "preview": false,
+      "pending": true,
+      "reason": "Its preview arrives with the next media release."
+    },
+    "meet-sergio": {
+      "preview": false,
+      "pending": true,
+      "reason": "Its preview arrives with the next media release."
+    },
+    "nine-worlds": {
+      "preview": false,
+      "pending": true,
+      "reason": "Its preview arrives with the next media release."
+    },
     "lontano": {
       "preview": true,
       "download": {

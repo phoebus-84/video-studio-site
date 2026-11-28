@@ -10,14 +10,16 @@ export default {
   load() {
     return showcase.map((item) => {
       const selection = publication.items[item.id];
-      const available = selection?.preview === true && ['jpg', 'mp4', ...(item.hasAudio ? ['vtt'] : [])].every(ext =>
+      // A film whose preview is pending (prepared, not yet in a release) shows where the build has it, as a local
+      // preparation does; the public build restores only the released previews and shows its note instead.
+      const available = (selection?.preview === true || selection?.pending === true) && ['jpg', 'mp4', ...(item.hasAudio ? ['vtt'] : [])].every(ext =>
         existsSync(fileURLToPath(new URL(`../../public/showcase/${item.id}.${ext}`, import.meta.url))));
       const download = selection?.download?.sha256 ? {
         ...selection.download,
         url: releaseUrl + selection.download.asset,
         creditsUrl: releaseUrl + 'media-credits.txt',
       } : null;
-      return { ...item, available, download, publicationNote: selection?.reason };
+      return { ...item, available, download, publicationNote: available ? undefined : selection?.reason };
     });
   }
 };

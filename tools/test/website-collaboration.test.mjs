@@ -12,8 +12,17 @@ test('captions are clipped and retimed to the exact excerpt; markup is escaped',
   assert.throws(() => excerptCaptions('1\nbad --> timing\ntext', 0, 2), /Malformed/);
 });
 
-test('the operator-selected films lead the programme and retain exact versions', () => {
-  assert.deepEqual(showcase.filter(p => p.featured).map(p => p.id), ['lontano', 'ambient-kowloon', 'jaromail']);
+test('the programme leads with the new films, keeps the exact versions, and every film on it has a section', async () => {
+  const { programmes } = await import('../../docs/showcase.mjs');
+  assert.deepEqual(showcase.filter(p => p.featured).map(p => p.id), ['light-hours', 'un-piccolo-riparo', 'giulio-cesare', 'la-nuvola-nel-secchio', 'lontano', 'ambient-kowloon']);
+  const ids = new Set(programmes.map(p => p.id));
+  for (const film of showcase) if (film.programme) assert.ok(ids.has(film.programme) && Number.isInteger(film.order), film.id);
+  assert.deepEqual(showcase.filter(p => !p.programme).map(p => p.id).sort(), ['nothing-is-only-one-thing', 'underwater'], 'kept for the recipes that show them');
+  for (const section of programmes) {
+    const orders = showcase.filter(p => p.programme === section.id).map(p => p.order);
+    assert.equal(new Set(orders).size, orders.length, section.id + ' orders are distinct');
+  }
+  assert.match(sources['meet-sergio'].captions, /meet-sergio\.en\.srt$/);
   assert.match(sources.lontano.path, /lontano-a-dicembre-v03\.mp4$/);
   assert.match(sources.jaromail.path, /jaromail-pixel-v4\.mp4$/);
   assert.match(sources['ambient-kowloon'].path, /final-1h-20261016-102835\.mp4$/);

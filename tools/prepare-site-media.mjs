@@ -10,6 +10,13 @@ import { showcase } from '../docs/showcase.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 export const sources = {
+  'light-hours': { root: 'library', path: 'light-hours/delivery/light-hours-1080p.mp4' },
+  'un-piccolo-riparo': { root: 'library', path: 'un-piccolo-riparo/output/un-piccolo-riparo-v01.mp4' },
+  'il-soffione': { root: 'library', path: 'il-soffione/output/il-soffione-v01.mp4' },
+  'giulio-cesare': { root: 'library', path: 'video-storici/series/roma-pills/episodes/giulio-cesare/output/final.mp4' },
+  'la-nuvola-nel-secchio': { root: 'library', path: 'tobia/series/le-stagioni/episodes/07-la-nuvola-nel-secchio/output/v03-8941ceb3-leggero.mp4' },
+  'meet-sergio': { root: 'library', path: 'meet-sergio/delivery/meet-sergio-1080p.mp4', captions: 'meet-sergio/delivery/meet-sergio.en.srt' },
+  'nine-worlds': { root: 'library', path: 'nine-worlds/delivery/nine-worlds-1080p.mp4' },
   lontano: { root: 'tests', path: 'lontano-a-dicembre/output/lontano-a-dicembre-v03.mp4' },
   'ambient-kowloon': { root: 'library', path: 'ambient-through-time/series/notti-di-citta/episodes/01-kowloon-1987-pioggia/output/final-1h-20261016-102835.mp4' },
   jaromail: { root: 'library', path: 'dyne/series/software/episodes/jaromail/output/jaromail-pixel-v4.mp4', captions: 'dyne/series/software/episodes/jaromail/output/jaromail-pixel-v4.srt' },
@@ -133,7 +140,8 @@ async function main() {
         : ['-an'];
       run('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-nostdin', '-ss', String(item.start), '-i', file,
         '-t', String(item.duration), '-map', '0:v:0', ...audioArgs, '-sn', '-dn',
-        '-vf', "scale=w='min(1280,iw)':h='min(720,ih)':force_original_aspect_ratio=decrease:force_divisible_by=2,fps=24",
+        // A full-range source (yuvj420p) is brought to the broadcast range the web profile requires.
+        '-vf', "scale=w='min(1280,iw)':h='min(720,ih)':force_original_aspect_ratio=decrease:force_divisible_by=2:out_range=tv,format=yuv420p,fps=24",
         '-c:v', 'libx264', '-preset', 'slow', '-crf', '23', '-pix_fmt', 'yuv420p',
         '-map_metadata', '-1', '-map_chapters', '-1', '-movflags', '+faststart', clip]);
       verifyExcerpt(probe(clip), item.duration, item.hasAudio);

@@ -23,7 +23,7 @@ export default {
   load(): Media {
     const clipsDir = showcase('clips');
     return {
-      hero: { film: has('meet-sergio.mp4', 'meet-sergio.jpg'), loop: has('meet-sergio-loop.mp4'), captions: has('meet-sergio.vtt') },
+      hero: { film: has('meet-sergio-full.mp4', 'meet-sergio-full.jpg'), loop: has('meet-sergio-loop.mp4'), captions: has('meet-sergio-full.vtt') },
       editor: { film: has('cut-editor.mp4', 'cut-editor.jpg'), captions: has('cut-editor.vtt') },
       clips: existsSync(clipsDir) ? readdirSync(clipsDir).filter(f => f.endsWith('.mp4')).map(f => f.slice(0, -4)).sort() : [],
     };

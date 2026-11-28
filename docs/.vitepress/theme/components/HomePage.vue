@@ -42,7 +42,7 @@ const installation = `git clone ${brand.repository}.git ${brand.directory}\ncd $
         <p class="screen-label">Made with {{ brand.name }}</p>
         <h2 id="films-title">Now showing.</h2>
         <ul class="film-strip">
-          <li v-for="film in films" :key="film.id">
+          <li v-for="film in films.filter(f => f.featured)" :key="film.id">
             <a :href="withBase('/examples') + '#' + film.id">
               <img v-if="film.available" :src="withBase('/showcase/' + film.id + '.jpg')" :alt="film.visual" width="1280" height="720" loading="lazy" decoding="async">
               <span v-else class="film-still-missing">{{ film.title }}</span>
