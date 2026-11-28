@@ -1,6 +1,6 @@
 # Sergio website
 
-The English-language product website of Sergio, a video production studio your agent can run ([the application's repository](https://github.com/phoebus-84/sergio)): a first page that opens on a film, five chapters (the Studio, Characters & Locations, Films, Series & Style, the Crew, the Lot), eleven films in four sections with their receipts, recipes, limits, an honest comparison, the benchmark's specification and the technical reference.
+The English-language product website of Sergio, a video production studio your agent can run ([the application's repository](https://github.com/phoebus-84/sergio)): a first page that opens on a film, five chapters (the Studio, Characters & Locations, Films, Series & Style, the Crew, the Lot), nine films in four sections with their receipts, recipes, limits, an honest comparison, the benchmark's specification and the technical reference.
 
 **This is an independent Git project, not a studio workspace.** It needs Node 22+ and npm. Building it does not require the studio, a production library, FFmpeg, an agent, provider credentials or a sibling directory.
 
@@ -43,7 +43,7 @@ npm run media:check
 npm run build
 ```
 
-Preparation/checking requires FFmpeg and ffprobe. No uploads or paid generation occur. The local review bundle includes receipts that are not part of the public archive. The six films of the `showcase-v3` release have public excerpts and full-length download editions; the seven added on 28 November 2026 (Light Hours, Un piccolo riparo, Il soffione, Julius Caesar, La nuvola nel secchio, Meet Sergio, Nine Worlds) are prepared locally and await a release. The operator confirmed permission to publish the V006 soundtrack, identified as CC BY-NC-SA (version unspecified); retain its attribution, non-commercial and share-alike terms.
+Preparation/checking requires FFmpeg and ffprobe. No uploads or paid generation occur. The local review bundle includes receipts that are not part of the public archive. The six films of the `showcase-v3` release have public excerpts and full-length download editions; the five added on 28 November 2026 (Light Hours, Il soffione, La nuvola nel secchio, Meet Sergio, Nine Worlds) are prepared locally and await a release. The operator confirmed permission to publish the V006 soundtrack, identified as CC BY-NC-SA (version unspecified); retain its attribution, non-commercial and share-alike terms.
 
 ## Published media
 

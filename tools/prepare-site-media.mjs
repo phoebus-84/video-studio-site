@@ -11,9 +11,7 @@ import { showcase } from '../docs/showcase.mjs';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 export const sources = {
   'light-hours': { root: 'library', path: 'light-hours/delivery/light-hours-1080p.mp4' },
-  'un-piccolo-riparo': { root: 'library', path: 'un-piccolo-riparo/output/un-piccolo-riparo-v01.mp4' },
   'il-soffione': { root: 'library', path: 'il-soffione/output/il-soffione-v01.mp4' },
-  'giulio-cesare': { root: 'library', path: 'video-storici/series/roma-pills/episodes/giulio-cesare/output/final.mp4' },
   'la-nuvola-nel-secchio': { root: 'library', path: 'tobia/series/le-stagioni/episodes/07-la-nuvola-nel-secchio/output/v03-8941ceb3-leggero.mp4' },
   'meet-sergio': { root: 'library', path: 'meet-sergio/delivery/meet-sergio-1080p.mp4', captions: 'meet-sergio/delivery/meet-sergio.en.srt' },
   'nine-worlds': { root: 'library', path: 'nine-worlds/delivery/nine-worlds-1080p.mp4' },

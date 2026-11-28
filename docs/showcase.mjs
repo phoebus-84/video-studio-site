@@ -44,27 +44,7 @@ export const showcase = [
     transcript: 'The beacons blink back along the road towards the Sun. The pilot looks out of the window at them, alone, and says it looks like the coast road.'
   },
   {
-    id: 'un-piccolo-riparo', programme: 'short-films', order: 2, title: 'Un piccolo riparo', category: 'Animated short', featured: true,
-    format: '16:9', duration: 29, start: 0, posterAt: 2, hasAudio: true,
-    recipe: '/recipes/illustrated-story', edition: 'Complete film · 29 s', sourceVersion: 'First animated version · 1080p', sourceDuration: '29 sec',
-    description: 'A small golden automaton, caught in the rain in a rose garden, leaves his umbrella to a fragile rosebud. Eight shots, no words.',
-    made: 'Key frames painted with FLUX.2 [klein] and brought to life with Wan 2.2, both on a GPU in the operator’s own machine through ComfyUI. Rain, foley and a music box were synthesised in code. No paid service was called.',
-    shows: 'A finished little film made entirely on your own hardware: a character held from shot to shot, a camera that knows where to look, and a sound built to match.',
-    visual: 'Among red roses in the rain, a small brass automaton in a top hat plants his open umbrella beside a single rosebud, then tips his hat and walks away.',
-    technique: 'FLUX.2 key frames · Wan 2.2 motion · local ComfyUI',
-    receipt: [
-      { label: 'Length', value: '29.5 s · 1920 × 1080, from clips made at 1024 × 576' },
-      { label: 'Picture', value: 'Key frames with FLUX.2 [klein]; motion with Wan 2.2 — both through ComfyUI on a local GPU' },
-      { label: 'Sound', value: 'Rain, foley and a music box synthesised in code' },
-      { label: 'Paid generation', value: 'None: no paid service was called' },
-    ],
-    source: 'Library / un-piccolo-riparo / output',
-    credit: 'An animated short made with the studio. Key frames generated with FLUX.2 [klein] 4B and animated with Wan 2.2 TI2V-5B in ComfyUI, on the operator’s machine. Rain, foley and the music box synthesised in code. No third-party material.',
-    audioDescription: 'Rain on leaves and a small music box; no words.',
-    transcript: 'Rain falls on a rose garden. A little golden automaton with an umbrella notices a rosebud bending under the rain, plants his umbrella beside it, tips his hat and walks away, wet and pleased.'
-  },
-  {
-    id: 'il-soffione', programme: 'short-films', order: 4, title: 'Il soffione', category: 'Cut-paper short',
+    id: 'il-soffione', programme: 'short-films', order: 2, title: 'Il soffione', category: 'Cut-paper short', featured: true,
     format: '16:9', duration: 24, start: 28, posterAt: 12, hasAudio: true,
     recipe: '/recipes/create-a-character', edition: 'Complete film · 1 min 16 s', sourceVersion: 'First version · light copy', sourceDuration: '1 min 16 sec',
     description: 'Tobia, a street sweeper in a grey paper city, spares a dandelion between the cobblestones and blows on it: the next morning the city is yellow, and the Council makes him sweep all of it. Except one flower.',
@@ -84,28 +64,7 @@ export const showcase = [
     transcript: 'Tobia blows on the dandelion and its seeds fly over the rooftops. In the morning the city is yellow with flowers, and the foreman blows his whistle: sweep it all.'
   },
   {
-    id: 'giulio-cesare', programme: 'series', order: 1, title: 'Julius Caesar: the man who changed Rome', category: 'History series', featured: true,
-    format: '16:9', duration: 24, start: 23, posterAt: 8, hasAudio: true,
-    recipe: '/recipes/repeatable-series', edition: 'Episode · 1 min 30 s', sourceVersion: 'Roma pills · episode render', sourceDuration: '1 min 30 sec',
-    description: 'Ninety seconds on how Caesar’s victories and the power he gathered hastened the end of the Roman Republic — and why killing him did not bring it back.',
-    made: 'Eleven photographic stills, generated and then animated, under a narrator’s voice synthesised on the machine from a licensed reference. The series fixes the format: sixteen by nine, ninety seconds, ten to twelve scenes, captions on.',
-    shows: 'An episode of a format: the next emperor goes through the same rules, the same voice and the same captions as this one.',
-    visual: 'Caesar in a red cloak above a camp in Gaul; then the night crossing of the Rubicon by torchlight, reflections on the water; then Caesar before his legions on a golden plain.',
-    technique: 'Generated stills, animated · a cloned narrator · captions in the picture',
-    receipt: [
-      { label: 'Length', value: '1 min 30 s · 1920 × 1080' },
-      { label: 'Picture', value: 'Eleven photographic stills (Codex), animated' },
-      { label: 'Voice', value: 'A licensed reference narrator, cloned and synthesised locally (Qwen3-TTS)' },
-      { label: 'Captions', value: 'English, in the picture' },
-      { label: 'Read for it', value: 'Caesar, Suetonius, Plutarch, Appian; Goldsworthy, Beard' },
-    ],
-    source: 'Library / video-storici / roma-pills / giulio-cesare / output',
-    credit: 'An episode of Roma pills made with the studio. Stills generated through Codex and animated; narration cloned from an authorised licensed reference and synthesised with Qwen3-TTS. Historical sources read for the script; none quoted on screen.',
-    audioDescription: 'English narration; captions are part of the picture.',
-    transcript: 'In 49 BCE Caesar crossed the Rubicon with his army, and Rome plunged into civil war. At Pharsalus he defeated Pompey.'
-  },
-  {
-    id: 'la-nuvola-nel-secchio', programme: 'series', order: 2, title: 'La nuvola nel secchio', category: 'Cut-paper series', featured: true,
+    id: 'la-nuvola-nel-secchio', programme: 'series', order: 1, title: 'La nuvola nel secchio', category: 'Cut-paper series', featured: true,
     format: '16:9', duration: 24, start: 44, posterAt: 13, hasAudio: true,
     recipe: '/recipes/repeatable-series', edition: 'Episode 7 · 1 min 40 s', sourceVersion: 'Le stagioni di Tobia · episode 7, light copy', sourceDuration: '1 min 40 sec',
     description: 'Every morning Tobia scrubs the pavement the starlings dirtied overnight under the tree at the stop. One evening, bent over the last stain, he sees their cloud reflected in his bucket — and looks up.',
@@ -158,7 +117,7 @@ export const showcase = [
     transcript: 'Hi. I’m Sergio. I’m a production studio, and I live in your terminal. Any style. Any world. Any kind of story.'
   },
   {
-    id: 'nine-worlds', programme: 'from-the-studio', order: 2, title: 'Nine Worlds', category: 'Brand film',
+    id: 'nine-worlds', programme: 'from-the-studio', order: 2, title: 'Nine Worlds', category: 'Brand film', featured: true,
     format: '16:9', duration: 25, start: 11.5, posterAt: 2.5, hasAudio: true,
     recipe: '/recipes/make-it-in-a-style', edition: 'Complete film · 1 min 8 s', sourceVersion: '1080p delivery', sourceDuration: '1 min 8 sec',
     description: 'A sentence typed on a page folds itself into a paper plane and flies through nine worlds, each drawn in one of the studio’s ready-made styles, until it lands and opens again as the page that names them.',
@@ -223,7 +182,7 @@ export const showcase = [
     transcript: 'Instrumental ambient music only. Rain, distant traffic, screen light and aquarium movement animate an otherwise still room.'
   },
   {
-    id: 'jaromail', programme: 'series', order: 3, title: 'JaroMail: email comes home', category: 'Software explainers',
+    id: 'jaromail', programme: 'series', order: 2, title: 'JaroMail: email comes home', category: 'Software explainers',
     format: '16:9', duration: 33, start: 37, posterAt: 16, hasAudio: true, narration: true,
     recipe: '/recipes/software-explainer', edition: 'Complete film · 3 min 47 s', sourceVersion: 'Latest rendered experiment · pixel v4', sourceDuration: '3 min 47 sec',
     description: 'How a Unix mail setup fits together, told with pixel characters, a large terminal and graphics that land on the word being spoken.',
@@ -289,7 +248,7 @@ export const showcase = [
     creditUrl: 'https://www.youtube.com/watch?v=OeQfq-Sc-lM'
   },
   {
-    id: 'sonnet', programme: 'series', order: 4, title: 'A poem becomes a place', category: 'Learning & poetry',
+    id: 'sonnet', programme: 'series', order: 3, title: 'A poem becomes a place', category: 'Learning & poetry',
     format: '9:16', duration: 12, start: 14, posterAt: 6, hasAudio: true, narration: true, recipe: '/recipes/poetry-lesson',
     edition: 'Complete film · 54 s · vertical', sourceVersion: 'Sonnet 18 · vertical edition', sourceDuration: '54 sec',
     description: 'Shakespeare’s Sonnet 18 as a vertical lesson: the verse, what it means and a small guide on screen, in one composed frame.',

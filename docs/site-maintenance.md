@@ -28,13 +28,12 @@ are for the **%product% application**, not this repository.
 ## Prepare selected previews
 
 `docs/showcase.mjs` holds editorial metadata. `tools/prepare-site-media.mjs`
-reads thirteen explicitly selected originals. Eleven are on the Films page,
+reads eleven explicitly selected originals. Nine are on the Films page,
 in the sections and order `programmes` and each film's `programme` and `order`
-give: Light Hours, Un piccolo riparo, Lontano v03, Il soffione; Julius Caesar,
-La nuvola nel secchio, JaroMail pixel v4, Sonnet 18; Kowloon's one-hour film;
-Meet Sergio and Nine Worlds. Two more — Nothing Is Only One Thing V006 and the
+give: Light Hours, Il soffione, Lontano v03; La nuvola nel secchio, JaroMail
+pixel v4, Sonnet 18; Kowloon's one-hour film; Meet Sergio and Nine Worlds. Two more — Nothing Is Only One Thing V006 and the
 underwater Blender study — have no programme and are shown only by the recipes
-that name them. Selection is not production approval: none of the seven films
+that name them. Selection is not production approval: none of the five films
 added on 28 November 2026 has an approval on record yet.
 
 The preview bundle in `docs/public/showcase/` is ignored by Git. A clone
@@ -66,7 +65,7 @@ and SHA-256 receipts accompany the videos. Originals are never overwritten.
 For the published selection, run `npm run media:restore-public` instead of
 supplying production sources. It verifies the SHA-256-pinned release archive,
 checks the filename allowlist and replaces the preview folder. The six films
-of the `showcase-v3` release have public excerpts; the seven added since are
+of the `showcase-v3` release have public excerpts; the five added since are
 prepared locally and are not in a release yet, so the public site shows their
 text fallback until one carries them. The
 public archive omits the local review receipts checked by `media:check`. Never make the whole

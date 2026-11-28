@@ -14,7 +14,7 @@ test('captions are clipped and retimed to the exact excerpt; markup is escaped',
 
 test('the programme leads with the new films, keeps the exact versions, and every film on it has a section', async () => {
   const { programmes } = await import('../../docs/showcase.mjs');
-  assert.deepEqual(showcase.filter(p => p.featured).map(p => p.id), ['light-hours', 'un-piccolo-riparo', 'giulio-cesare', 'la-nuvola-nel-secchio', 'lontano', 'ambient-kowloon']);
+  assert.deepEqual(showcase.filter(p => p.featured).map(p => p.id), ['light-hours', 'il-soffione', 'la-nuvola-nel-secchio', 'nine-worlds', 'lontano', 'ambient-kowloon']);
   const ids = new Set(programmes.map(p => p.id));
   for (const film of showcase) if (film.programme) assert.ok(ids.has(film.programme) && Number.isInteger(film.order), film.id);
   assert.deepEqual(showcase.filter(p => !p.programme).map(p => p.id).sort(), ['nothing-is-only-one-thing', 'underwater'], 'kept for the recipes that show them');
