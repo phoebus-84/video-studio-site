@@ -43,11 +43,11 @@ npm run media:check
 npm run build
 ```
 
-Preparation/checking requires FFmpeg and ffprobe. No uploads or paid generation occur. The local review bundle includes receipts that are not part of the public archive. The six films of the `showcase-v3` release have public excerpts and full-length download editions; the five added on 28 November 2026 (Light Hours, Il soffione, La nuvola nel secchio, Meet Sergio, Nine Worlds) are prepared locally and await a release. The operator confirmed permission to publish the V006 soundtrack, identified as CC BY-NC-SA (version unspecified); retain its attribution, non-commercial and share-alike terms.
+Preparation/checking requires FFmpeg and ffprobe. No uploads or paid generation occur. The local review bundle includes receipts that are not part of the public archive. The `showcase-v4` release has public excerpts of every selected film, six of them with full-length download editions, plus the first page's Meet Sergio film, the cut editor demo and the chapters' silent loops. The operator confirmed permission to publish the V006 soundtrack, identified as CC BY-NC-SA (version unspecified); retain its attribution, non-commercial and share-alike terms.
 
 ## Published media
 
-`data/public-media.json` pins the public selection, release URLs, sizes, durations and SHA-256 hashes. Preview derivatives and full films remain outside Git. The gallery offers six full-length downloads from the `showcase-v3` GitHub Release, with a separate credits file:
+`data/public-media.json` pins the public selection, release URLs, sizes, durations and SHA-256 hashes. Preview derivatives and full films remain outside Git. The gallery offers six full-length downloads from the `showcase-v4` GitHub Release, with a separate credits file:
 
 - Lontano v03 and JaroMail pixel v4: 1080p, original audio; JaroMail retains embedded captions.
 - Kowloon: the complete hour at 720p, original audio. The 3.4 GB original exceeds GitHub’s per-asset limit; the web derivative stays below 2 GB. Full soundtrack and embedded-footage attributions accompany it.

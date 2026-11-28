@@ -64,10 +64,11 @@ and SHA-256 receipts accompany the videos. Originals are never overwritten.
 
 For the published selection, run `npm run media:restore-public` instead of
 supplying production sources. It verifies the SHA-256-pinned release archive,
-checks the filename allowlist and replaces the preview folder. The six films
-of the `showcase-v3` release have public excerpts; the five added since are
-prepared locally and are not in a release yet, so the public site shows their
-text fallback until one carries them. The
+checks the filename allowlist and replaces the preview folder. The
+`showcase-v4` release carries an excerpt of every film in the selection, and
+the extras named in the policy’s `extras` list (below). A film marked
+`pending` is prepared locally but not released: the public site shows its
+text fallback until a release carries it. The
 public archive omits the local review receipts checked by `media:check`. Never make the whole
 library a public folder.
 
@@ -96,12 +97,13 @@ and `theme/media.data.ts` says at build time which of them are present:
 | `clips/<still>.mp4` | Silent loops that play over a chapter’s still | The still |
 
 They are made from the library’s `meet-sergio` and `cut-editor-demo` films with
-FFmpeg (H.264, faststart, loops without sound). They are **not yet in the
-public preview bundle**: until a release carries them, the public site shows
-the fallbacks above. A loop never plays for a visitor who asked for reduced
+FFmpeg (H.264, faststart, loops without sound). The release carries each one
+named in `extras.files` of `data/public-media.json`, and the restore refuses
+any other; a file a page asks for but the release lacks falls back as above.
+A loop never plays for a visitor who asked for reduced
 motion. Meet Sergio carries NASA footage in the public domain and a CC0
-keyboard recording (stu556, Freesound); its credits go with it when it is
-published.
+keyboard recording (stu556, Freesound); its credits go with it in
+`media-credits.txt`.
 
 To retake the studio screenshots, run the studio and then, for example:
 
@@ -187,7 +189,7 @@ restore the public media archive, build for the Pages path, then deploy
 only `docs/.vitepress/dist/`. Pull requests cannot deploy. Pages uses the
 workflow's short-lived token, not a committed credential.
 
-Full-length files are hosted separately in the `showcase-v3` GitHub Release,
+Full-length files are hosted separately in the `showcase-v4` GitHub Release,
 not in Git or the Pages artifact. `data/public-media.json` pins their URLs,
 sizes, durations and hashes. The gallery provides download buttons and a
 credits/licences download. Lontano and JaroMail retain audio; the hour-long
