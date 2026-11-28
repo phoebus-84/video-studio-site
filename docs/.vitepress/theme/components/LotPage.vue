@@ -79,7 +79,7 @@ const machines = `{
         <div>
           <p class="screen-label">The books</p>
           <h2 id="books-title">Every film says<br><em>what it spent.</em></h2>
-          <p class="screen-lede">A budget for each film, reserved before a paid call is made. A licence and its evidence for every borrowed file. An approval only you can give. The two minutes of <a :href="withBase('/')">Meet {{ brand.name }}</a> were made in one conversation, for $0.40 of new paid generation.</p>
+          <p class="screen-lede">A budget for each film, reserved before a paid call is made. A licence and its evidence for every borrowed file. An approval only you can give. The two minutes of <a :href="withBase('/')">Meet {{ brand.name }}</a> cost $0.50 of paid generation — every cent of it written in the film’s journal.</p>
           <a class="text-link" :href="withBase('/how-it-works')">How it works <ArrowIcon /></a>
         </div>
       </div>

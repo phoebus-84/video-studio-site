@@ -90,7 +90,7 @@ and `theme/media.data.ts` says at build time which of them are present:
 
 | File | What it is | Without it |
 |---|---|---|
-| `meet-sergio-full.mp4`, `.jpg`, `.vtt` | The 2 min 19 s film the studio made of itself, played with sound from the home | No “Watch the film” button |
+| `meet-sergio-full.mp4`, `.jpg`, `.vtt` | The 2 min 13 s film the studio made of itself, played with sound from the home | No “Watch the film” button |
 | `meet-sergio-loop.mp4` | A silent 26-second reel of shots from films made with the studio, under the home’s title | The first still stays |
 | `cut-editor.mp4`, `.jpg`, `.vtt` | The 95-second screen demo of the cut editor, on the Studio page | A screenshot of the cut, and a line saying the film is missing |
 | `clips/<still>.mp4` | Silent loops that play over a chapter’s still | The still |
@@ -99,9 +99,9 @@ They are made from the library’s `meet-sergio` and `cut-editor-demo` films wit
 FFmpeg (H.264, faststart, loops without sound). They are **not yet in the
 public preview bundle**: until a release carries them, the public site shows
 the fallbacks above. A loop never plays for a visitor who asked for reduced
-motion. Meet Sergio carries stock footage under CC BY 4.0 and CC BY-SA 4.0
-(Rick Hoppmann; Franklin Rainier, via Wikimedia Commons), NASA footage in the
-public domain and CC0 sounds; its credits go with it when it is published.
+motion. Meet Sergio carries NASA footage in the public domain and a CC0
+keyboard recording (stu556, Freesound); its credits go with it when it is
+published.
 
 To retake the studio screenshots, run the studio and then, for example:
 

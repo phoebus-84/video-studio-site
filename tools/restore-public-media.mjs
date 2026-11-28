@@ -16,14 +16,15 @@ const staging = join(root, '.site-media');
 await mkdir(staging, { recursive: true });
 const archive = join(staging, 'previews.tar.gz');
 await writeFile(archive, bytes);
-const allowed = new Set(showcase.filter(p => policy.items[p.id]?.preview).flatMap(p =>
-  ['jpg', 'mp4', 'credits.txt', ...(p.hasAudio ? ['vtt'] : [])].map(ext => p.id + '.' + ext)));
+const allowed = new Set([...showcase.filter(p => policy.items[p.id]?.preview).flatMap(p =>
+  ['jpg', 'mp4', 'credits.txt', ...(p.hasAudio ? ['vtt'] : [])].map(ext => p.id + '.' + ext)), ...(policy.extras?.files ?? [])]);
 function tar(args) {
   const result = spawnSync('tar', args, { encoding: 'utf8' });
   if (result.error || result.status !== 0) throw new Error(result.error?.message || result.stderr);
   return result.stdout;
 }
-const entries = tar(['-tzf', archive]).trim().split('\n').filter(p => p !== './');
+// Folders are only containers (clips/); every file in them must still be named in the policy.
+const entries = tar(['-tzf', archive]).trim().split('\n').filter(p => !p.endsWith('/'));
 for (const entry of entries) {
   if (!allowed.has(entry.replace(/^\.\//, ''))) throw new Error('Unexpected archive entry: ' + entry);
 }

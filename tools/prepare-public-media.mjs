@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // Explicit release staging only. Never called by a build; never uploads.
-import { mkdir, readFile, writeFile, stat, copyFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile, stat, copyFile, rm } from 'node:fs/promises';
 import { spawnSync } from 'node:child_process';
-import { resolve, join } from 'node:path';
+import { resolve, join, dirname } from 'node:path';
 import { sources, hashFile, probe } from './prepare-site-media.mjs';
 import { showcase } from '../docs/showcase.mjs';
 import { brand } from '../docs/.vitepress/theme/brand.mjs';
@@ -19,6 +19,8 @@ if (!process.env.SITE_TESTS_ROOT || !process.env.SITE_LIBRARY_ROOT) {
 const roots = { tests: resolve(process.env.SITE_TESTS_ROOT), library: resolve(process.env.SITE_LIBRARY_ROOT) };
 const staging = join(root, '.site-media');
 const previews = join(staging, 'previews');
+// The bundle is exactly this policy's selection: start from an empty folder so nothing from an earlier release rides along.
+await rm(previews, { recursive: true, force: true });
 await mkdir(previews, { recursive: true });
 function run(binary, args) {
   const result = spawnSync(binary, args, { stdio: 'inherit', env: { ...process.env, COPYFILE_DISABLE: '1' } });
@@ -80,6 +82,12 @@ for (const item of showcase) {
   }
   if (silent) credits.push('Full-length visual edition; original audio intentionally omitted, as in the excerpt.', '');
 }
+// The first page's film, the editor demo and the chapters' silent loops: named one by one in the policy.
+for (const name of policy.extras?.files ?? []) {
+  await mkdir(dirname(join(previews, name)), { recursive: true });
+  await copyFile(join(root, 'docs/public/showcase', name), join(previews, name));
+}
+if (policy.extras) credits.push(policy.extras.credits, '');
 await writeFile(join(staging, 'media-credits.txt'), credits.join('\n') + '\n');
 run('tar', ['-czf', join(staging, policy.previews.asset), '-C', previews, '.']);
 policy.previews.sha256 = await hashFile(join(staging, policy.previews.asset));

@@ -1,35 +1,46 @@
 {
   "repository": "phoebus-84/video-studio-site",
-  "release": "showcase-v3",
+  "release": "showcase-v4",
   "previews": {
     "asset": "showcase-previews.tar.gz",
-    "sha256": "c76fd3f30ed4f9e5fef725ec50c6cb9977aa19288742df3e45f504d8a2bde59e"
+    "sha256": "716a9a29f11e3a2ae2e4d7a8a37d857ad6ff0745408f0457e5a330590919da46"
+  },
+  "extras": {
+    "files": [
+      "meet-sergio-full.mp4",
+      "meet-sergio-full.jpg",
+      "meet-sergio-full.vtt",
+      "meet-sergio-loop.mp4",
+      "cut-editor.mp4",
+      "cut-editor.jpg",
+      "cut-editor.vtt",
+      "clips/anime.mp4",
+      "clips/kowloon.mp4",
+      "clips/lh-corridor.mp4",
+      "clips/nebula.mp4",
+      "clips/neon.mp4",
+      "clips/riparo-close.mp4",
+      "clips/st-woodblock.mp4",
+      "clips/street-meeting.mp4",
+      "clips/tyger.mp4"
+    ],
+    "credits": "The first page and the chapters: Meet Sergio in full (its credits are listed above), its silent opening loop, the cut editor demo (the studio’s own screen, made with the studio), and silent loops cut from the studio’s films — Light Hours, Nine Worlds, Kowloon 1987, Distant Worlds, The Tyger, Un piccolo riparo and the studio’s tests. Each loop keeps the credits of the film it comes from; the Kowloon loop keeps those of Kowloon, 1987 above."
   },
   "items": {
     "light-hours": {
-      "preview": false,
-      "pending": true,
-      "reason": "Its preview arrives with the next media release."
+      "preview": true
     },
     "il-soffione": {
-      "preview": false,
-      "pending": true,
-      "reason": "Its preview arrives with the next media release."
+      "preview": true
     },
     "la-nuvola-nel-secchio": {
-      "preview": false,
-      "pending": true,
-      "reason": "Its preview arrives with the next media release."
+      "preview": true
     },
     "meet-sergio": {
-      "preview": false,
-      "pending": true,
-      "reason": "Its preview arrives with the next media release."
+      "preview": true
     },
     "nine-worlds": {
-      "preview": false,
-      "pending": true,
-      "reason": "Its preview arrives with the next media release."
+      "preview": true
     },
     "lontano": {
       "preview": true,
@@ -124,7 +135,7 @@
         "edition": "1080 × 1920 · 54 seconds · original sound · English captions",
         "bytes": 62973428,
         "sha256": "cfb3a21c2f5df2ccabfdbec447d4982ecdbdaaa1ed7da4e8713e14f29b32090b",
-        "sourceSha256": "bcd3d548fff298fa45124c8e6d89170ddb20b9b82f81d4e3e8fcc0b9605ad5d6",
+        "sourceSha256": "6a8fc9bfaed9a564591a6fd66bf4698af4f206a4466d882eb9cf43ed14900eea",
         "duration": 54.2,
         "hasAudio": true
       }

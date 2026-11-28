@@ -41,7 +41,7 @@ function close() {
       <div class="hero-actions">
         <button v-if="media.hero.film" type="button" class="button primary" @click="watch">
           <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="m8 5 11 7-11 7Z" fill="currentColor"/></svg>
-          Watch the film <small>2 min 19 s · sound on</small>
+          Watch the film <small>2 min 13 s · sound on</small>
         </button>
         <a class="text-link" :href="withBase('/the-studio')">Step inside the studio <ArrowIcon /></a>
       </div>

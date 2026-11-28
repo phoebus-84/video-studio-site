@@ -51,3 +51,18 @@ test('Pages deploy restores pinned media, uses the repository base and least-pri
   assert.match(restore, /rm\(output, \{ recursive: true, force: true \}\)/);
   assert.match(await read('.gitignore'), /\.site-media\//);
 });
+
+test('the released bundle carries the first page’s film, the editor demo and every loop a page asks for', async () => {
+  const policy = JSON.parse(await read('data/public-media.json'));
+  const files = new Set(policy.extras.files);
+  for (const name of ['meet-sergio-full.mp4', 'meet-sergio-full.jpg', 'meet-sergio-full.vtt', 'meet-sergio-loop.mp4', 'cut-editor.mp4', 'cut-editor.jpg', 'cut-editor.vtt'])
+    assert.ok(files.has(name), name);
+  const { readdir } = await import('node:fs/promises');
+  const dir = new URL('../../docs/.vitepress/theme/components/', import.meta.url);
+  const sources = [await read('docs/.vitepress/theme/chapters.mjs'), ...await Promise.all((await readdir(dir)).map(f => readFile(new URL(f, dir), 'utf8')))];
+  const asked = new Set(sources.flatMap(s => [...s.matchAll(/(?:\bclip: '([a-z-]+)'|[\s]clip="([a-z-]+)")/g)].map(m => m[1] || m[2])));
+  assert.ok(asked.size >= 5);
+  for (const clip of asked) assert.ok(files.has('clips/' + clip + '.mp4'), clip);
+  for (const name of files) assert.match(name, /^(clips\/)?[a-z0-9-]+\.(mp4|jpg|vtt)$/);
+  assert.ok(policy.extras.credits.includes('Kowloon'));
+});
