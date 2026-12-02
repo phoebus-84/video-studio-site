@@ -1,4 +1,4 @@
-> Imported studio reference, based on [3dee4dc](https://github.com/phoebus-84/sergio/tree/3dee4dc69199ab145af8d2c35d72328c9d70dd37). This is a versioned snapshot, not a live dependency. [Update policy](/site-maintenance#technical-reference-snapshot).
+> Imported studio reference, based on [64c5c8b](https://github.com/phoebus-84/sergio/tree/64c5c8b7a6edf1d5c0b0038a3ed7e0137c1add9e). This is a versioned snapshot, not a live dependency. [Update policy](/site-maintenance#technical-reference-snapshot).
 
 # Remotion composer
 
@@ -218,6 +218,18 @@ With `cacheDir`, the composer keeps **silent, independently encoded one-second
 H.264 segments**, plus their concatenated video. A short last segment retains
 its exact frame count. The studio opts in at `<episode>/.cache/remotion`;
 the package knows only the caller's directory.
+
+`segmentFrames` (an option of `renderTimeline`, `drawSegments` and
+`openSegmentDrawer`) sets a segment's length in frames; the default is the
+timeline's fps, one second. Each segment is drawn by one browser lane, so a
+38 s short has 38 segments and no more than 38 browsers can draw it at once,
+however many cores there are. Half-second segments let twice as many draw, at
+the price of a keyframe at every segment (each one starts a GOP) and so
+slightly bigger files. A length other than the default is part of every
+segment's key: segments cached at one length are never reused at another (the
+first render after a change draws everything again). At the default length the
+keys are what they always were. The studio reads it from
+`AVG_RENDER_SEGMENT_SECONDS` ([Render memory](../../running.md#render-memory)).
 
 - Narration/music edits (bytes, timing, gain, fades, ducking, mute) reuse the
   whole video. Audio is mixed afresh by Remotion to a lossless WAV, muxed with

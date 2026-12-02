@@ -1,4 +1,4 @@
-> Imported studio reference, based on [3dee4dc](https://github.com/phoebus-84/sergio/tree/3dee4dc69199ab145af8d2c35d72328c9d70dd37). This is a versioned snapshot, not a live dependency. [Update policy](/site-maintenance#technical-reference-snapshot).
+> Imported studio reference, based on [64c5c8b](https://github.com/phoebus-84/sergio/tree/64c5c8b7a6edf1d5c0b0038a3ed7e0137c1add9e). This is a versioned snapshot, not a live dependency. [Update policy](/site-maintenance#technical-reference-snapshot).
 
 # ADR-0052: A character is a record, and takes any form
 
@@ -33,11 +33,19 @@ Proposed. Implemented with it:
 - characters staged in one picture (`pva_stage_shot`, by `@av/blender`):
   roles of the cast or rigs of the episode on the marks of a set, each doing
   one thing after another, a walk taken at the pace read from its clip, and
-  what a single frame does not show measured and said.
+  what a single frame does not show measured and said;
+- a way found round what stands on the set, and contact: a hand or a foot
+  brought to a mark, a thing of the set or a part of another player and
+  kept there, and a thing taken in a hand, carried and put down — each
+  with how near the hand came said in the report;
+- a face: drawn on a rig's head and moved by a face timeline made from an
+  aligned take, released with the rig, worn in `pva_rig_shot` and
+  `pva_stage_shot` (ADR-0059).
 
 Not implemented: the browser's view of a cast; motion from a generated
-video, for a body that is not a person's; a face; and contact — a hand on a
-door, an object carried, two bodies that touch.
+video, for a body that is not a person's; hands that close on what they
+hold, and a body that leans or steps to reach; mouths and feelings for
+sprites and cut-out puppets.
 
 ## Context
 

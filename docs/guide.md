@@ -44,6 +44,8 @@ Reusable outside this project. They know nothing about episodes or pipelines.
 | [render-worker](./packages/render-worker) | renders that timeline on other machines; optional |
 | [machines](./packages/machines) | the operator's machines, declared once: where each role runs; optional |
 | [blender](./packages/blender) | `scene.create`, `scene.render`; a rig posed and rendered on a sheet |
+| [face](./packages/face) | a face that speaks, as data: mouths, feelings and a look timed from an aligned take |
+| [worldlabs-atlas](./packages/worldlabs-atlas) | `world.reconstruct`, `world.mesh`, `world.render`: a film location in three dimensions, through World Labs Atlas; paid, optional |
 | [voice](./packages/voice) | `speech.synthesize`; the worker also supports alignment |
 | [comfyui](./packages/comfyui) | a ComfyUI server's HTTP API and workflows kept as templates; optional |
 | [comfyui-speech](./packages/comfyui-speech) | speech through the Qwen3-TTS nodes of a ComfyUI server; optional |
