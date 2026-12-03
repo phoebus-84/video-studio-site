@@ -1,4 +1,4 @@
-> Imported studio reference, based on [64c5c8b](https://github.com/phoebus-84/sergio/tree/64c5c8b7a6edf1d5c0b0038a3ed7e0137c1add9e). This is a versioned snapshot, not a live dependency. [Update policy](/site-maintenance#technical-reference-snapshot).
+> Imported studio reference, based on [89400bd](https://github.com/phoebus-84/sergio/tree/89400bd9de0475d6abb66202256589ec41676f6e). This is a versioned snapshot, not a live dependency. [Update policy](/site-maintenance#technical-reference-snapshot).
 
 # ADR-0033: Blender is a reusable scene provider with editable handoffs
 
@@ -42,4 +42,4 @@ Automated creation and human-native editing share the same source/render contrac
 The package is useful outside Sergio and testable with fake processes.
 Long-lived workers, simulation baking, complete external dependency packaging,
 frame-resume and revision-bound human approval are not implemented by this ADR.
-See the [harness review](https://github.com/phoebus-84/sergio/blob/64c5c8b7a6edf1d5c0b0038a3ed7e0137c1add9e/docs/harness-review.md) for the integration gaps and priorities.
+See the [harness review](https://github.com/phoebus-84/sergio/blob/89400bd9de0475d6abb66202256589ec41676f6e/docs/harness-review.md) for the integration gaps and priorities.

@@ -1,10 +1,10 @@
-> Imported studio reference, based on [64c5c8b](https://github.com/phoebus-84/sergio/tree/64c5c8b7a6edf1d5c0b0038a3ed7e0137c1add9e). This is a versioned snapshot, not a live dependency. [Update policy](/site-maintenance#technical-reference-snapshot).
+> Imported studio reference, based on [89400bd](https://github.com/phoebus-84/sergio/tree/89400bd9de0475d6abb66202256589ec41676f6e). This is a versioned snapshot, not a live dependency. [Update policy](/site-maintenance#technical-reference-snapshot).
 
 # ADR-0048: The agent's tools are written once, for Pi, and served to other harnesses over MCP
 
 ## Status
 
-Accepted. Implemented:
+Accepted, amended by [ADR-0058](./0058-sergio-works-in-a-studio-folder.md): a plugin or a studio folder starts the server, not the repository's `.mcp.json`. Implemented:
 - `studio/agent/mcp/`: a Pi-shaped host and an MCP stdio server around the
   unchanged extension;
 - `studio/agent/claude/`: Claude Code's hooks and status line;

@@ -1,8 +1,8 @@
-> Imported studio reference, based on [64c5c8b](https://github.com/phoebus-84/sergio/tree/64c5c8b7a6edf1d5c0b0038a3ed7e0137c1add9e). This is a versioned snapshot, not a live dependency. [Update policy](/site-maintenance#technical-reference-snapshot).
+> Imported studio reference, based on [89400bd](https://github.com/phoebus-84/sergio/tree/89400bd9de0475d6abb66202256589ec41676f6e). This is a versioned snapshot, not a live dependency. [Update policy](/site-maintenance#technical-reference-snapshot).
 
 # Workspace and policy contracts
 
-Canonical definitions are in [`schemas/v1alpha1/workspace.schema.json`](https://github.com/phoebus-84/sergio/blob/64c5c8b7a6edf1d5c0b0038a3ed7e0137c1add9e/studio/contracts/schemas/v1alpha1/workspace.schema.json). They describe workspace metadata, not filesystem discovery, atomic writes, ownership enforcement, or state transitions. Those behaviors belong to the pipeline runtime.
+Canonical definitions are in [`schemas/v1alpha1/workspace.schema.json`](https://github.com/phoebus-84/sergio/blob/89400bd9de0475d6abb66202256589ec41676f6e/studio/contracts/schemas/v1alpha1/workspace.schema.json). They describe workspace metadata, not filesystem discovery, atomic writes, ownership enforcement, or state transitions. Those behaviors belong to the pipeline runtime.
 
 ## Resource placement
 

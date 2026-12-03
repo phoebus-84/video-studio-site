@@ -29,9 +29,9 @@ The local studio is developed on macOS; JavaScript packages are also checked on 
 
 ## 2. Install the workspace
 
-<CopyCommand label="Install %product%" command="git clone https://github.com/phoebus-84/sergio.git sergio&#10;cd sergio&#10;mise install&#10;bun install&#10;npm run compose -- --profile=studio&#10;npm run doctor" />
+<CopyCommand label="Install %product%" command="git clone https://github.com/phoebus-84/sergio.git sergio&#10;cd sergio&#10;git checkout &quot;$(git tag --list 'v*' --sort=-v:refname | head -n 1)&quot;&#10;mise install&#10;bun install&#10;npm run compose -- --profile=studio&#10;npm run doctor" />
 
-If mise asks you to trust the repository configuration, review `mise.toml` and run `mise trust`. Use the **%product% application repository** root for every command on this page—not the separate website repository.
+The third line checks out the newest release: `main` holds work that is not released yet. If mise asks you to trust the repository configuration, review `mise.toml` and run `mise trust`. Run the commands of steps 2 and 3 in the **%product% application repository**, not the separate website repository; the agent works in a studio folder of yours (step 4).
 
 **What happens:** Bun installs the workspace dependencies and builds required packages. Composition wires the studio profile without the local MLX voice worker. Doctor reports what this machine can actually do.
 
@@ -61,21 +61,25 @@ The command prints the exact output path. Every run gets a new directory; it doe
 
 Install and authenticate **one** agent separately. Model access is not included in %product%.
 
+Then make a **studio folder**, somewhere outside the repository, and start the agent there. The repository is where %product% is developed; a session there is not the producer.
+
+```bash
+bin/sergio init ~/sergio-studio      # a library, and the agent turned on in that folder only
+```
+
 ::: code-group
 ```bash [Claude Code]
-# Install and sign in using Claude Code's official instructions.
-# Then, from the root of the application's repository:
-claude
+# Install and sign in using Claude Code's official instructions. Then:
+cd ~/sergio-studio && claude
 ```
 ```bash [Pi]
-# Install and sign in using Pi's official instructions.
-# Then, from the root of the application's repository:
-pi -e studio/agent/extensions/index.ts
+# Install and sign in using Pi's official instructions. Then:
+cd ~/sergio-studio && pi
 ```
 :::
 
-- [Claude Code setup](https://code.claude.com/docs/en/setup): on first launch here, review and trust the repository’s `pva` MCP server.
-- [Pi setup](https://github.com/badlogic/pi-mono/tree/main/packages/coding-agent): load the studio extension with the command above.
+- [Claude Code setup](https://code.claude.com/docs/en/setup): `sergio init` installs %product%'s plugin in the studio folder; put your keys in its `.env`.
+- [Pi setup](https://github.com/badlogic/pi-mono/tree/main/packages/coding-agent): Pi asks once to trust the folder, then loads %product%'s package.
 
 The same production tool registrations are exposed through both harnesses.
 
@@ -134,6 +138,6 @@ A collaborator installs the studio, clones the channel, restores its media and v
 - **Chrome download fails:** check network/proxy access and available disk space; retry the render after fixing it.
 - **Pipeline or budget-status tools cannot connect:** start the gateway and check `AVG_GATEWAY_URL` and its authentication token. Launching Pi or Claude alone does not start that service.
 - **A generation tool is not ready:** enable that provider’s requirements. A working install does not mean every optional capability is available.
-- **The agent sees the wrong library:** start it from the repository root. For an external library, set `AVG_LIBRARY_ROOT`; runtime CLI commands should pass `--library` explicitly.
+- **The agent sees the wrong library:** start it in your studio folder. To use a library you already have, link it with `bin/sergio init <folder> --library=<path>`; runtime CLI commands should pass `--library` explicitly.
 
 The [complete installation reference](./install) covers profiles, credentials and operator keys. The [running guide](./running) covers review, budgets and advanced workflows.

@@ -1,4 +1,4 @@
-> Imported studio reference, based on [64c5c8b](https://github.com/phoebus-84/sergio/tree/64c5c8b7a6edf1d5c0b0038a3ed7e0137c1add9e). This is a versioned snapshot, not a live dependency. [Update policy](/site-maintenance#technical-reference-snapshot).
+> Imported studio reference, based on [89400bd](https://github.com/phoebus-84/sergio/tree/89400bd9de0475d6abb66202256589ec41676f6e). This is a versioned snapshot, not a live dependency. [Update policy](/site-maintenance#technical-reference-snapshot).
 
 # Running the agent
 
@@ -50,25 +50,30 @@ tree, it is authoritative about the wrong episode.
 
 ## 1. Agent alone — the normal way to work
 
-From the repository root:
+In a studio folder ([Install → Alpha](./install.md#alpha-install-sergio)):
 
 ```bash
-pi -e studio/agent/extensions/index.ts
+bin/sergio init ~/sergio-studio    # once, from the checkout
+cd ~/sergio-studio && pi
 ```
 
-That drops you into Pi's TUI with the studio extension loaded: the production
-tools and the slash commands below. Add a prompt to go straight to work, or
-`-p` for one non-interactive answer:
+`sergio init` names the checkout's Pi package, `studio/agent`, in the folder's
+`.pi/settings.json`; Pi asks once to trust the folder, then loads it in place:
+the production tools, the slash commands below and the producer's skills
+(the bundle compose writes in `plugin/skills`, never `skills/development`).
+The package also gives Pi the producer's brief, and blocks Pi's edit and write
+tools on the checkout's files outside the library: Pi asks nothing before a
+tool runs, so the extension does. Add a prompt to go straight to work, or `-p`
+for one non-interactive answer:
 
 ```bash
-pi -e studio/agent/extensions/index.ts -p "list the channels in the library"
+pi -p "list the channels in the library"
 ```
 
-To avoid retyping the flag, install the package once:
+To try it without a studio folder's settings, load the package for one run:
 
 ```bash
-pi install ./studio/agent     # then just: pi
-pi list                       # confirm it is registered
+pi -e /path/to/sergio/studio/agent
 ```
 
 ### Slash commands
@@ -134,6 +139,9 @@ authority on its parameters.
   [Characters and casts](#characters-and-casts).
 - **Styles:** `pva_styles`, `pva_apply_style`, `pva_style`, `pva_set_style`,
   `pva_save_style`. See [Style templates](#style-templates).
+- **When Sergio fails:** `pva_report_issue` drafts a GitHub issue — redacted,
+  saved in `<library>/.reports/` — for the operator to read and post; it never
+  posts on its own.
 
 `pva_synthesize_sound` makes a series' sounds at $0, locally: wind, sea, rain,
 fire, steam, birds, thunder, applause, a whoosh, a shimmer, and a music bed (a
@@ -771,7 +779,7 @@ depth, a Gaussian splat, a GLB mesh, and views along a camera path.
 > **Written from Atlas's documentation, run against the service once.**
 > Posing, a draft splat and a mesh ran on 2026-11-29; views, a refined splat
 > and cancelling a job have not, and a tool says so when it does one of
-> them. Start with a draft, and read [the notes](https://github.com/phoebus-84/sergio/blob/64c5c8b7a6edf1d5c0b0038a3ed7e0137c1add9e/docs/notes/worldlabs-atlas-api.md)
+> them. Start with a draft, and read [the notes](https://github.com/phoebus-84/sergio/blob/89400bd9de0475d6abb66202256589ec41676f6e/docs/notes/worldlabs-atlas-api.md)
 > first.
 
 | | |
@@ -874,18 +882,24 @@ change will make stale.
 
 The tools above are written once, against Pi's extension API, in
 `studio/agent/`. Claude Code gets the same ones from an MCP server that hosts
-that extension unchanged (`studio/agent/mcp/server.ts`, ADR-0048). From the
-repository root:
+that extension unchanged (`studio/agent/mcp/server.ts`, ADR-0048), and the
+skills and hooks come with them in a plugin (`plugin/`). Make a studio folder
+once, then start Claude Code there:
 
 ```bash
-claude
+bin/sergio init ~/sergio-studio
+cd ~/sergio-studio && claude
 ```
 
-That is all: `.mcp.json` starts the `pva` server (Claude Code asks once to
-trust it), and `.claude/settings.json` adds the hooks below. Start it from the
-repository root, as with Pi: the server resolves `tsx` and the library from the
-directory it starts in. `npm run studio:mcp` runs the server alone, for any
-other MCP client.
+The plugin is on in that folder only ([Install → Alpha](./install.md#alpha-install-sergio)).
+Its server is `bin/sergio mcp`, run in the folder Claude Code opened: the
+library is that folder's `library/` unless `AVG_LIBRARY_ROOT` says otherwise,
+and `.env` and `.gateway-token` are read there too. `bin/sergio mcp` (or
+`npm run studio:mcp`) runs the server alone, for any other MCP client.
+
+A session in the repository is not Sergio: the repository is where Sergio is
+developed, and it has no `.mcp.json`, no production skills and no production
+hooks ([ADR-0058](./adr/0058-sergio-works-in-a-studio-folder.md)).
 
 `npm run studio:tool -- <pva_tool> '<json>'` (or `@params.json`) runs one tool
 from the shell, the same registration, and exits: for jobs longer than an MCP
@@ -895,17 +909,18 @@ the result to stdout.
 
 | Under Pi | Under Claude Code |
 |---|---|
-| tools `pva_*` | `mcp__pva__pva_*` (same names, descriptions, schemas) |
-| `/video`, `/render`, … | the server's prompts: `/mcp__pva__video create <c>/<s>/<e>`, `/mcp__pva__render …` |
-| skills from `.pi/skills/` | `.claude/skills/<name>/SKILL.md`, written by `npm run compose` from the same sets, plus `pva-executive-producer` |
-| the library-visibility warning at session start | a `SessionStart` hook (`studio/agent/claude/session-start.ts`) |
+| tools `pva_*` | `mcp__plugin_sergio_pva__pva_*` (same names, descriptions, schemas) |
+| `/video`, `/render`, … | the server's prompts: type `/` and look for `video`, `render`, … |
+| the package's skills (`plugin/skills/`) | the plugin's, `sergio:<name>`: `plugin/skills/`, written by `npm run compose` from the same sets (never `skills/development`), plus `pva-executive-producer` |
+| the library-visibility warning at session start | the plugin's `SessionStart` hook (`bin/sergio hook session-start`) |
 | review activity starts a turn | live with `npm run studio:claude` (see below); otherwise it waits for your next prompt (a `UserPromptSubmit` hook) |
 | stage updates in the conversation | the same hook, on the next prompt |
 | the status bar | `studio/agent/claude/statusline.mjs` (opt in, below) |
 | `/login` for the Codex image route | Pi's login still works when Pi is installed; or `codex login`; or `AVG_CODEX_TOKEN` |
 
 Read-only tools (`pva_channels`, `pva_journal`, `pva_budget_status`, …) are
-allowed in `.claude/settings.json`; anything that writes or spends asks first,
+allowed in the studio folder's `.claude/settings.json`, which `sergio init`
+writes; anything that writes or spends asks first,
 as Claude Code does. Under Pi nothing asks.
 
 **Live review activity.** Under Pi, an operator's review comment starts a turn
@@ -913,18 +928,18 @@ as it arrives. Claude Code takes such a push only from a *channel*, a research
 preview that works in interactive sessions:
 
 ```bash
-npm run studio:claude        # claude --dangerously-load-development-channels server:pva
+npm run studio:claude -- ~/sergio-studio   # claude in that folder, the pva server as a channel
 ```
 
 Claude Code shows a confirmation at start. Without it the activity is not lost:
 it reaches the agent with your next prompt.
 
-**Status line.** It is a personal choice, so the repository does not set it.
-In `.claude/settings.local.json`:
+**Status line.** It is a personal choice, so `sergio init` does not set it.
+In the studio folder's `.claude/settings.local.json`, with your checkout's path:
 
 ```json
 { "statusLine": { "type": "command",
-    "command": "node \"$CLAUDE_PROJECT_DIR\"/studio/agent/claude/statusline.mjs" } }
+    "command": "/path/to/sergio/bin/sergio statusline" } }
 ```
 
 **Long renders.** A tool call that runs past two minutes moves to the
@@ -932,6 +947,34 @@ background in Claude Code and its result arrives when it settles. When the
 client asks for progress, the server reports it every minute, so a render is
 not taken for an idle call (Claude Code gives a silent stdio call 30 minutes;
 `CLAUDE_CODE_MCP_TOOL_IDLE_TIMEOUT` changes that).
+
+## 1c. The same agent in Codex
+
+`sergio init` also turns Sergio on for Codex when `codex` is on your PATH:
+
+```bash
+bin/sergio init ~/sergio-studio
+cd ~/sergio-studio && codex          # Codex asks once to trust the folder
+```
+
+It adds the checkout as the marketplace `sergio`, installs the plugin
+`sergio@sergio` (the same `plugin/`, read through its portable manifest
+`plugin/plugin.json`: the producer's skills, as `sergio:<name>`), turns it off
+in your `~/.codex/config.toml` and on in the folder's `.codex/config.toml`, and
+declares the `pva` server there with the folder as its working directory:
+Codex names no project folder to a plugin's own server, so the server is the
+project's. The lines `sergio init` owns sit at the top of that file, between
+`# sergio init: begin` and `# sergio init: end`, as dotted keys
+(`mcp_servers.pva.cwd = …`), so whatever you write below them stays yours.
+A folder whose `.codex/config.toml` already declares `[mcp_servers.pva]` or
+`[plugins."sergio@sergio"]` itself is left alone: remove those, then run init
+again.
+
+Codex keeps a copy of the plugin, unlike Claude Code and Pi, so after
+`git pull && bun install` run `sergio init` on the folder again. Codex reads
+project configuration only in a folder you trust, so until you do, the folder
+has neither the plugin nor the server. The plugin's hooks are Claude Code's;
+Codex asks before running them.
 
 ## 2. Agent plus gateway plus web studio
 
