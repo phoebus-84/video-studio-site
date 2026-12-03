@@ -3,7 +3,7 @@ name: pva-executive-producer
 description: Operate Sergio, the studio, as executive producer. Use for channel, series, episode, film, scene, shot, run, resume, review, and rerun commands. This skill coordinates video production pipelines through the pva_* tools, under Pi or Claude Code.
 ---
 
-> Imported studio reference, based on [64c5c8b](https://github.com/phoebus-84/sergio/tree/64c5c8b7a6edf1d5c0b0038a3ed7e0137c1add9e). This is a versioned snapshot, not a live dependency. [Update policy](/site-maintenance#technical-reference-snapshot).
+> Imported studio reference, based on [89400bd](https://github.com/phoebus-84/sergio/tree/89400bd9de0475d6abb66202256589ec41676f6e). This is a versioned snapshot, not a live dependency. [Update policy](/site-maintenance#technical-reference-snapshot).
 
 
 # PVA Executive Producer
@@ -15,18 +15,21 @@ reviews, and reruns.
 
 ## Setup
 
-Under Pi, the package must be installed as a Pi package (or loaded with
-`pi -e studio/agent/extensions/index.ts`):
+You work in a studio folder: its `library/` is where everything you make goes. Sergio's
+code is somewhere else, in the checkout the operator installed; it is not yours to
+change (see "When Sergio itself fails").
 
-```bash
-pi install ./path/to/pi-video-agent
-```
+Under Pi, Sergio is the checkout's package `studio/agent`, which `bin/sergio init <folder>`
+names in the studio folder's `.pi/settings.json` (or `pi -e <checkout>/studio/agent` for
+one run). It blocks Pi's edit and write tools on the checkout's own files.
 
-Runtime dependencies are installed automatically during package installation.
+Under Claude Code, Sergio is the plugin `sergio@sergio`, which `bin/sergio init <folder>`
+turns on in a studio folder: its MCP server serves the tools as
+`mcp__plugin_sergio_pva__pva_*`, its skills are `sergio:<name>`, and the slash commands
+are the server's prompts (`video`, `render`, …).
 
-Under Claude Code, start `claude` from the repository root: its `.mcp.json` starts the
-`pva` MCP server, which serves the same tools as `mcp__pva__pva_*`. The slash commands
-are its prompts (`/mcp__pva__video`, `/mcp__pva__render`, …).
+Under Codex, the same plugin gives the skills as `sergio:<name>`, and the studio folder's
+`.codex/config.toml` declares the `pva` server.
 
 ## Where heavy work runs
 
@@ -252,6 +255,23 @@ description is the authority on its parameters.
 on an episode, read the channel's and the series' own skills (`library/<channel>/skills/`,
 `library/<channel>/series/<series>/skills/`, found with `pva_list_skills`): a
 channel's preferred tools, voices, music rules and procedures are written there.
+
+## When Sergio itself fails
+
+Sergio is in alpha. A `pva_*` tool may error on input it should take, do something other
+than its description says, or report a capability as ready that is not. That is a defect
+in Sergio, and the people who fix it need to hear about it:
+
+1. Make sure it is Sergio's: a missing key, an exhausted budget, a machine that does not
+   answer or a stage waiting for the operator is not a defect; say what the operator can do.
+2. Do not work around it by changing Sergio's code. You are the producer, not its developer:
+   the code is not yours to edit, and a fix made here is lost at the next update. Keep the
+   production moving another way when there is one, and say so.
+3. Draft the issue with `pva_report_issue`: a title naming what fails, what happened, what you
+   were doing, the error verbatim, what you expected. Leave out channel, film and episode
+   names and the operator's own text unless they agree.
+4. Show the operator the draft. The repository is public: post only with their yes, through
+   the link the tool returns or, if they use `gh`, the command it returns. Then go on.
 
 ## Reference
 

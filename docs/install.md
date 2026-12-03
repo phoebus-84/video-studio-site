@@ -1,4 +1,4 @@
-> Imported studio reference, based on [64c5c8b](https://github.com/phoebus-84/sergio/tree/64c5c8b7a6edf1d5c0b0038a3ed7e0137c1add9e). This is a versioned snapshot, not a live dependency. [Update policy](/site-maintenance#technical-reference-snapshot).
+> Imported studio reference, based on [89400bd](https://github.com/phoebus-84/sergio/tree/89400bd9de0475d6abb66202256589ec41676f6e). This is a versioned snapshot, not a live dependency. [Update policy](/site-maintenance#technical-reference-snapshot).
 
 # Install and composition
 
@@ -62,6 +62,58 @@ midway through the voice install with what looks like a broken dependency.
 `bun install` leaves you with a working default composition. Running `compose`
 by hand is how you change profile.
 
+## Alpha: install Sergio
+
+Sergio is in alpha. It runs from a checkout of this repository, and works in
+a **studio folder** of yours somewhere else: the checkout is where Sergio is
+developed, the studio folder is where it makes films. The agent in the studio
+folder is Sergio, with its tools and skills; a session in the checkout is not.
+
+```bash
+git clone https://github.com/phoebus-84/sergio ~/sergio
+cd ~/sergio
+mise install && bun install && npm run doctor
+bin/sergio init ~/sergio-studio          # a library, and Sergio turned on there
+cd ~/sergio-studio && claude            # or: pi, or codex
+```
+
+`sergio init <folder>`:
+
+- makes `<folder>/library`, or links an existing one with `--library=<path>`;
+- adds the checkout to Claude Code as the marketplace `sergio` and installs the
+  plugin `sergio@sergio` at project scope: on in that folder, off everywhere
+  else (see [plugin/](https://github.com/phoebus-84/sergio/tree/main/plugin));
+- allows the tools that only read, and denies edits to the checkout: Sergio
+  reports a defect, it does not patch its own code;
+- when Pi is installed, names the checkout's Pi package (`studio/agent`) in
+  `<folder>/.pi/settings.json`: Pi asks once to trust the folder, then loads it
+  in place. Pi has no permission prompts, so the package itself keeps Pi's
+  edit and write tools off the checkout.
+- when Codex is installed, installs the same plugin for Codex, turns it off in
+  `~/.codex/config.toml` and on in `<folder>/.codex/config.toml`, with the `pva`
+  server declared there ([running guide](./running.md#_1c-the-same-agent-in-codex)).
+  Codex keeps a copy: run `sergio init` again after updating.
+
+It refuses a folder inside the checkout, a folder that holds it, and your home
+folder (whose `.claude/settings.json` is your own, for every session). It keeps
+whatever the folder's `.claude/settings.json` already says, and can be run
+again; `--library` on a studio that already has another library is refused.
+Put `bin/` on your `PATH` (or link `bin/sergio` into `~/.local/bin`) to type
+`sergio` alone.
+
+**Keys** (`FAL_KEY`, `FREESOUND_API_KEY`, …) are read from the studio folder's
+`.env`, or from the environment Claude Code starts with. A `.env` in the
+checkout is not read from a studio: copy what you need into
+`<folder>/.env`, and keep it out of anything you share.
+
+**Keeping up:** `git pull && bun install` in the checkout. Claude Code and Pi
+load Sergio in place, so the next session runs the new code.
+
+**When something fails,** Sergio drafts a GitHub issue (`pva_report_issue`):
+paths, keys and addresses removed, saved in `library/.reports/`, posted only with your yes.
+You can also open one yourself at
+[github.com/phoebus-84/sergio/issues](https://github.com/phoebus-84/sergio/issues).
+
 ## Composition
 
 This repository is not one program. It is a set of pieces, some useful on
@@ -85,7 +137,7 @@ Composition writes **`composed.json`**, the answer to "what is actually wired
 here?" — the active components, which capability each provides, and what is
 missing at composition time. Blender tools enforce their selected binding; older
 agent/gateway paths are not yet uniformly composition-driven (see
-[harness review](https://github.com/phoebus-84/sergio/blob/64c5c8b7a6edf1d5c0b0038a3ed7e0137c1add9e/docs/harness-review.md)). `doctor` rechecks live requirements rather
+[harness review](https://github.com/phoebus-84/sergio/blob/89400bd9de0475d6abb66202256589ec41676f6e/docs/harness-review.md)). `doctor` rechecks live requirements rather
 than trusting the stored readiness snapshot.
 
 Two rules it will not break:
@@ -131,13 +183,17 @@ narration or publishing.
 
 ## Skills
 
-`skills/` is the source of truth; `.pi/skills/` is **generated** by composition
-(ADR-0029). Never edit `.pi/skills/` by hand — the next compose overwrites it.
+`skills/` is the source of truth; every copy is **generated** by composition
+(ADR-0029, ADR-0058): Sergio's skills into `plugin/skills/` (what Claude Code,
+Codex, Pi and `pva_list_skills` read), the developer's into this repository's
+`.claude/skills/` and `.agents/skills/`. Never edit a copy: the next compose
+overwrites it.
 
 | Set | Contents |
 |---|---|
-| `skills/shared/` | Techniques useful in any agent workflow |
-| `skills/studio/` | Production-stage skills bound to the studio pipelines |
+| `skills/shared/` | Techniques useful in any agent workflow (Sergio's) |
+| `skills/studio/` | Production-stage skills bound to the studio pipelines (Sergio's) |
+| `skills/development/` | The developer's: tracking work, design interviews; never Sergio's |
 
 The agent's own operating skill (`pva-executive-producer`) ships inside
 `studio/agent`, because it is the agent's manual rather than a production stage.

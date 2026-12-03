@@ -1,10 +1,10 @@
-> Imported studio reference, based on [64c5c8b](https://github.com/phoebus-84/sergio/tree/64c5c8b7a6edf1d5c0b0038a3ed7e0137c1add9e). This is a versioned snapshot, not a live dependency. [Update policy](/site-maintenance#technical-reference-snapshot).
+> Imported studio reference, based on [89400bd](https://github.com/phoebus-84/sergio/tree/89400bd9de0475d6abb66202256589ec41676f6e). This is a versioned snapshot, not a live dependency. [Update policy](/site-maintenance#technical-reference-snapshot).
 
 # video-built-in-pipelines is the single source of truth for production skills
 
 ## Status
 
-Accepted, amended. Skills live in `skills/shared/`, `skills/studio/` and `studio/agent/skills/`; `npm run compose` writes `.pi/skills/` and `.claude/skills/` from them ([ADR-0048](./0048-tools-written-once-served-to-any-harness.md)).
+Accepted, amended. Skills live in `skills/shared/`, `skills/studio/`, `skills/development/` and `studio/agent/skills/`; `npm run compose` writes Sergio's into `plugin/skills/` and the developer's into `.claude/skills/` and `.agents/skills/` ([ADR-0058](./0058-sergio-works-in-a-studio-folder.md)); `.pi/skills/` is no longer written.
 
 ## Decision
 
