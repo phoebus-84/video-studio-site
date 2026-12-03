@@ -30,7 +30,7 @@ your machine and makes no paid API calls.
 From the root of the application's repository, not of this website's:
 
 ```bash
-npm run demo:render
+bun run demo:render
 ```
 
 It creates a new `library/_demos/first-render-*` directory, prints its path,
@@ -75,7 +75,7 @@ are rendered again; four are not.
 
 ## Where it goes wrong
 
-- **`ffmpeg: command not found`.** Install FFmpeg; `npm run doctor` says what
+- **`ffmpeg: command not found`.** Install FFmpeg; `bun run doctor` says what
   else is missing.
 - **The browser download fails.** A proxy or an offline machine: run it once
   with a connection.

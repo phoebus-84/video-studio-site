@@ -24,7 +24,7 @@ person should listen for.
 - The workspace installed ([quick start](../quick-start)), and an agent.
 - An episode, a channel source or a film to keep the piece in.
 - A Chrome on the machine. Rendering runs the music engine in a headless
-  browser; `npm run doctor` shows which one it found.
+  browser; `bun run doctor` shows which one it found.
 - What the music is for: the film, its length, its mood, whether a voice
   speaks over it.
 

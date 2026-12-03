@@ -18,7 +18,7 @@ many.
 
 - %product% installed, an agent connected and the gateway running.
 - A story with a turn in it: what is different at the end.
-- An image provider that `npm run doctor` reports ready: a fal.ai key, or an
+- An image provider that `bun run doctor` reports ready: a fal.ai key, or an
   OpenAI plan for the `openai-codex` provider.
 - A voice, or music you may use ([borrow it with its licence](./research-and-materials)).
 

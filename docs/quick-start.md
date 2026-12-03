@@ -37,7 +37,7 @@ To read it first, download it with `-o install.sh`, read it, then run `sh instal
 
 By hand, the same steps, without the studio folder:
 
-<CopyCommand label="Install %product% by hand" command="git clone https://github.com/phoebus-84/sergio.git sergio&#10;cd sergio&#10;git checkout &quot;$(git tag --list 'v*' --sort=-v:refname | head -n 1)&quot;&#10;mise install&#10;bun install&#10;npm run compose -- --profile=studio&#10;npm run doctor" />
+<CopyCommand label="Install %product% by hand" command="git clone https://github.com/phoebus-84/sergio.git sergio&#10;cd sergio&#10;git checkout &quot;$(git tag --list 'v*' --sort=-v:refname | head -n 1)&quot;&#10;mise install&#10;bun install&#10;bun run compose -- --profile=studio&#10;bun run doctor" />
 
 The third line checks out the newest release: `main` holds work that is not released yet. If mise asks you to trust the repository configuration, review `mise.toml` and run `mise trust`. Run the commands of steps 2 and 3 in the **%product% application repository**, not the separate website repository; the agent works in a studio folder of yours (step 4).
 
@@ -50,7 +50,7 @@ Doctor may report missing optional tools or credentials. For the next step, focu
 ## 3. Prove rendering works
 
 ```bash
-npm run demo:render
+bun run demo:render
 ```
 
 This creates a new directory under `library/_demos/first-render-*` with:
@@ -140,7 +140,7 @@ A collaborator installs the studio, clones the channel, restores its media and v
 
 ## If something gets stuck
 
-- **`bun` or `node` not found:** activate mise in your shell, or use `mise exec -- bun install` and `mise exec -- npm run doctor`.
+- **`bun` or `node` not found:** activate mise in your shell, or use `mise exec -- bun install` and `mise exec -- bun run doctor`.
 - **A workspace package cannot resolve:** run `bun install` at the repository root, not inside an individual package.
 - **FFmpeg is missing:** install it and check `ffmpeg -version` and `ffprobe -version`.
 - **Chrome download fails:** check network/proxy access and available disk space; retry the render after fixing it.

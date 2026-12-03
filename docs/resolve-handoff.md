@@ -1,4 +1,4 @@
-> Imported studio reference, based on [656acf5](https://github.com/phoebus-84/sergio/tree/656acf5c22d15feff778b54671cbaf22c6bf5191). This is a versioned snapshot, not a live dependency. [Update policy](/site-maintenance#technical-reference-snapshot).
+> Imported studio reference, based on [8cb232d](https://github.com/phoebus-84/sergio/tree/8cb232de225ae293cc8febbf78c95e53506afecd). This is a versioned snapshot, not a live dependency. [Update policy](/site-maintenance#technical-reference-snapshot).
 
 # Hand off an episode to DaVinci Resolve
 
@@ -52,7 +52,7 @@ voice + music edit and a separate A/V final-master timeline. It assumes a
 paths, project settings and measured ranges** with the selected assets.
 
 ```bash
-npm run resolve:plan -- \
+bun run resolve:plan -- \
   --manifest /path/to/episode/artifacts/resolve/review-001.request.json \
   --media-root /path/to/episode \
   --out /path/to/episode/artifacts/resolve/review-001.plan.json
@@ -169,8 +169,8 @@ before promising a self-contained handoff to another machine.
 ## Validation
 
 ```bash
-npm run test:tools         # planner, path/range/CLI/failure tests (mock probes)
-npm run docs:build         # guide links and public example
+bun run test:tools         # planner, path/range/CLI/failure tests (mock probes)
+bun run docs:build         # guide links and public example
 ```
 
 For an opt-in live smoke test, ask the operator to authorize a **new disposable
