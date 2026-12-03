@@ -1,4 +1,4 @@
-> Imported studio reference, based on [89400bd](https://github.com/phoebus-84/sergio/tree/89400bd9de0475d6abb66202256589ec41676f6e). This is a versioned snapshot, not a live dependency. [Update policy](/site-maintenance#technical-reference-snapshot).
+> Imported studio reference, based on [656acf5](https://github.com/phoebus-84/sergio/tree/656acf5c22d15feff778b54671cbaf22c6bf5191). This is a versioned snapshot, not a live dependency. [Update policy](/site-maintenance#technical-reference-snapshot).
 
 # ADR-0057: World Labs Atlas builds a location's 3D set, behind `world.*` capabilities
 
@@ -20,7 +20,7 @@ implemented:
 
 What the documentation says, what the first real run showed and what is
 still to run, and what a first reading made without the documentation got
-wrong, are in [the notes](https://github.com/phoebus-84/sergio/blob/89400bd9de0475d6abb66202256589ec41676f6e/docs/notes/worldlabs-atlas-api.md).
+wrong, are in [the notes](https://github.com/phoebus-84/sergio/blob/656acf5c22d15feff778b54671cbaf22c6bf5191/docs/notes/worldlabs-atlas-api.md).
 
 ## Context
 

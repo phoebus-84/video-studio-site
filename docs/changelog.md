@@ -1,4 +1,4 @@
-> Imported studio reference, based on [89400bd](https://github.com/phoebus-84/sergio/tree/89400bd9de0475d6abb66202256589ec41676f6e). This is a versioned snapshot, not a live dependency. [Update policy](/site-maintenance#technical-reference-snapshot).
+> Imported studio reference, based on [656acf5](https://github.com/phoebus-84/sergio/tree/656acf5c22d15feff778b54671cbaf22c6bf5191). This is a versioned snapshot, not a live dependency. [Update policy](/site-maintenance#technical-reference-snapshot).
 
 # Changelog
 
@@ -6,6 +6,31 @@ What changed for someone who uses the studio, newest first. How a release is
 cut and what its number promises: [contributing](./contributing.md#releases).
 From 0.3.1 on, each line is the title of the pull request that made the
 change, and a release is the merge of the release pull request.
+
+## [0.4.1](https://github.com/phoebus-84/sergio/compare/v0.4.0...v0.4.1) (2026-12-03)
+
+One line installs Sergio, and `sergio update` keeps it at the newest release.
+
+### Added
+
+- **One line installs Sergio.**
+  `curl -fsSL https://raw.githubusercontent.com/phoebus-84/sergio/main/install.sh | sh`
+  checks the system (macOS; Linux is experimental) and the runtimes (mise, or
+  Node 22+ and Bun), clones Sergio into `~/sergio` at the newest release,
+  installs its runtimes and dependencies, checks the machine (`npm run doctor`,
+  which reports what is missing and installs none of it) and makes a studio
+  folder, `~/sergio-studio`. `--dir`, `--studio`, `--library`, `--ref` and
+  `--no-studio` change that; run again, it updates. See
+  [Install → Alpha](./install.md#alpha-install-sergio).
+- **`sergio update` keeps a checkout at the newest release.** It fetches the
+  releases, checks out the newest (or `--to=vX.Y.Z`), installs again and
+  prints what the releases in between changed. A checkout on a branch is a
+  developer's, and is left to git.
+
+### Documentation
+
+- **Which systems Sergio runs on.** The install guide says what is tried
+  (macOS on Apple Silicon), experimental (Linux) and not supported (Windows).
 
 ## [0.4.0](https://github.com/phoebus-84/sergio/compare/v0.3.0...v0.4.0) (2026-12-03)
 
