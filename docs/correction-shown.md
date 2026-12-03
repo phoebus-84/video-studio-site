@@ -12,7 +12,7 @@ machine.
 
 ## What was run
 
-The film is the one `npm run demo:render` makes: three titles of two seconds
+The film is the one `bun run demo:render` makes: three titles of two seconds
 each, 1280 × 720, 24 frames a second, silent. It was rendered once. Then the
 middle title was changed from “A little direction.” to “A second take.” and it
 was rendered again, with the same cache directory.

@@ -1,10 +1,10 @@
-> Imported studio reference, based on [656acf5](https://github.com/phoebus-84/sergio/tree/656acf5c22d15feff778b54671cbaf22c6bf5191). This is a versioned snapshot, not a live dependency. [Update policy](/site-maintenance#technical-reference-snapshot).
+> Imported studio reference, based on [8cb232d](https://github.com/phoebus-84/sergio/tree/8cb232de225ae293cc8febbf78c95e53506afecd). This is a versioned snapshot, not a live dependency. [Update policy](/site-maintenance#technical-reference-snapshot).
 
 # Architecture
 
 This page describes the current responsibilities and boundaries. It is not a
 promise of unattended, one-prompt production. See the
-[harness review](https://github.com/phoebus-84/sergio/blob/656acf5c22d15feff778b54671cbaf22c6bf5191/docs/harness-review.md) for implementation gaps and the
+[harness review](https://github.com/phoebus-84/sergio/blob/8cb232de225ae293cc8febbf78c95e53506afecd/docs/harness-review.md) for implementation gaps and the
 [running guide](./running.md) for prerequisites.
 
 ## Product boundary
@@ -107,7 +107,7 @@ compilation is not a future placeholder.
   a universal billing or safety boundary.
 
 Review the actual film and audio. See [revision checks](./running.md#comparing-two-versions)
-and the [harness review](https://github.com/phoebus-84/sergio/blob/656acf5c22d15feff778b54671cbaf22c6bf5191/docs/harness-review.md) for the limits of sampled evidence,
+and the [harness review](https://github.com/phoebus-84/sergio/blob/8cb232de225ae293cc8febbf78c95e53506afecd/docs/harness-review.md) for the limits of sampled evidence,
 same-user access and execution guarantees.
 
 ## Files, history and collaboration
@@ -126,7 +126,7 @@ handoff, not real-time co-editing or a distributed production lock.
 See [channel media transfer](./running.md#channel-media-backup-and-restore) for the actual commands, access controls
 and operator-key requirements, and [workspace](./workspace.md) for the file
 contracts. Packages never depend on studio concepts; the one-way code boundary
-is enforced by `npm run check:boundaries`.
+is enforced by `bun run check:boundaries`.
 
 ## Source safety and historical decisions
 

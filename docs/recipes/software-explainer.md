@@ -16,13 +16,13 @@ gives you is the built-in route, which is plainer.
 
 ## Ingredients
 
-- %product% installed, `npm run doctor` clean, and an agent connected
+- %product% installed, `bun run doctor` clean, and an agent connected
   ([quick start](../quick-start)).
 - The gateway running: the pipeline tools need it
   ([running the agent](../running)).
 - A repository the agent can read, and the commit you want explained.
 - [VHS](https://github.com/charmbracelet/vhs) for terminal scenes, and a
-  speech capability that `npm run doctor` reports ready.
+  speech capability that `bun run doctor` reports ready.
 - A viewer in mind: who watches, and what they should be able to do after.
 
 **Costs:** the agent's own model usage. Terminal scenes, diagrams, local

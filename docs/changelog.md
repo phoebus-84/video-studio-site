@@ -1,4 +1,4 @@
-> Imported studio reference, based on [656acf5](https://github.com/phoebus-84/sergio/tree/656acf5c22d15feff778b54671cbaf22c6bf5191). This is a versioned snapshot, not a live dependency. [Update policy](/site-maintenance#technical-reference-snapshot).
+> Imported studio reference, based on [8cb232d](https://github.com/phoebus-84/sergio/tree/8cb232de225ae293cc8febbf78c95e53506afecd). This is a versioned snapshot, not a live dependency. [Update policy](/site-maintenance#technical-reference-snapshot).
 
 # Changelog
 
@@ -6,6 +6,21 @@ What changed for someone who uses the studio, newest first. How a release is
 cut and what its number promises: [contributing](./contributing.md#releases).
 From 0.3.1 on, each line is the title of the pull request that made the
 change, and a release is the merge of the release pull request.
+
+## [0.4.2](https://github.com/phoebus-84/sergio/compare/v0.4.1...v0.4.2) (2026-12-03)
+
+The documentation starts where a person does: with the one-line installer.
+
+### Documentation
+
+- **Installing starts with one line.** The install guide (the site's
+  "Install and composition" page) and the README open with the installer,
+  what it does and how to keep up with `sergio update`; installing by hand
+  and working on Sergio follow.
+- **Commands run with Bun.** Bun installs Sergio's dependencies and runs its
+  scripts, so the guides now say `bun run …` where they said `npm run …`
+  (`bun run --filter <package> <script>` for one package), and the installer
+  checks the machine with `bun run doctor`: one tool to have, not two.
 
 ## [0.4.1](https://github.com/phoebus-84/sergio/compare/v0.4.0...v0.4.1) (2026-12-03)
 
