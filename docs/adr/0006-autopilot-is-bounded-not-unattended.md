@@ -1,10 +1,10 @@
-> Imported studio reference, based on [89400bd](https://github.com/phoebus-84/sergio/tree/89400bd9de0475d6abb66202256589ec41676f6e). This is a versioned snapshot, not a live dependency. [Update policy](/site-maintenance#technical-reference-snapshot).
+> Imported studio reference, based on [656acf5](https://github.com/phoebus-84/sergio/tree/656acf5c22d15feff778b54671cbaf22c6bf5191). This is a versioned snapshot, not a live dependency. [Update policy](/site-maintenance#technical-reference-snapshot).
 
 # Autopilot is bounded, not unattended
 
 ## Status
 
-Accepted. Its enforcement is partial: see the [harness review](https://github.com/phoebus-84/sergio/blob/89400bd9de0475d6abb66202256589ec41676f6e/docs/harness-review.md).
+Accepted. Its enforcement is partial: see the [harness review](https://github.com/phoebus-84/sergio/blob/656acf5c22d15feff778b54671cbaf22c6bf5191/docs/harness-review.md).
 
 ## Decision
 

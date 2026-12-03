@@ -29,7 +29,15 @@ The local studio is developed on macOS; JavaScript packages are also checked on 
 
 ## 2. Install the workspace
 
-<CopyCommand label="Install %product%" command="git clone https://github.com/phoebus-84/sergio.git sergio&#10;cd sergio&#10;git checkout &quot;$(git tag --list 'v*' --sort=-v:refname | head -n 1)&quot;&#10;mise install&#10;bun install&#10;npm run compose -- --profile=studio&#10;npm run doctor" />
+One line installs the newest release into `~/sergio`, with its runtimes and dependencies, checks the machine and makes a studio folder, `~/sergio-studio` ([what it does, and its options](./install#alpha-install-sergio)):
+
+<CopyCommand label="Install %product%" command="curl -fsSL https://raw.githubusercontent.com/phoebus-84/sergio/main/install.sh | sh" />
+
+To read it first, download it with `-o install.sh`, read it, then run `sh install.sh`. Later, `~/sergio/bin/sergio update` moves it to the newest release and says what changed.
+
+By hand, the same steps, without the studio folder:
+
+<CopyCommand label="Install %product% by hand" command="git clone https://github.com/phoebus-84/sergio.git sergio&#10;cd sergio&#10;git checkout &quot;$(git tag --list 'v*' --sort=-v:refname | head -n 1)&quot;&#10;mise install&#10;bun install&#10;npm run compose -- --profile=studio&#10;npm run doctor" />
 
 The third line checks out the newest release: `main` holds work that is not released yet. If mise asks you to trust the repository configuration, review `mise.toml` and run `mise trust`. Run the commands of steps 2 and 3 in the **%product% application repository**, not the separate website repository; the agent works in a studio folder of yours (step 4).
 
@@ -61,7 +69,7 @@ The command prints the exact output path. Every run gets a new directory; it doe
 
 Install and authenticate **one** agent separately. Model access is not included in %product%.
 
-Then make a **studio folder**, somewhere outside the repository, and start the agent there. The repository is where %product% is developed; a session there is not the producer.
+Then start it in your **studio folder**, outside the repository: the repository is where %product% is developed, and a session there is not the producer. The installer made `~/sergio-studio`; if you installed by hand, make it from the repository:
 
 ```bash
 bin/sergio init ~/sergio-studio      # a library, and the agent turned on in that folder only
