@@ -26,6 +26,7 @@ Independent VitePress website in its own Git repository, using Node 22 and npm. 
 
 - Packages cover graphics, archive media, audio edits, speech, generated imagery, 3D models with their rigs, motion and filmed shots, music written as code, Blender and composition.
 - Optional capabilities require their own software, hardware, authentication or provider fees. Local MLX speech requires Apple Silicon.
+- Systems (operator, 5 December 2026): Sergio runs on macOS and on Windows, where it has been tried at length; it runs best natively on Windows (Git Bash), and works more slowly under WSL2. Linux remains experimental. Do not describe it as macOS-only.
 - Only the operator grants production approvals. Agents request them.
 - Generated production media is never committed to git. Website derivatives remain ignored and are prepared explicitly from selected sources.
 - Preserve technical documentation in the application; import only explicit, versioned reference snapshots into this website. Never add workspace or sibling-checkout build dependencies.
