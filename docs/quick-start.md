@@ -19,12 +19,18 @@ sudo apt-get update
 sudo apt-get install -y git ffmpeg
 # Install mise using its official getting-started guide.
 ```
+```powershell [Windows · winget]
+winget install Git.Git
+winget install jdx.mise
+winget install Gyan.FFmpeg
+# Then work in Git Bash, which Git installs.
+```
 :::
 
 Follow the [mise shell activation instructions](https://mise.jdx.dev/getting-started.html#activate-mise) before continuing. Already managing runtimes? Match `mise.toml`: Node 22, Bun 1.2.0, and Python 3.12 if you use the local voice worker.
 
 ::: info Platform expectations
-The local studio is developed on macOS; JavaScript packages are also checked on Linux CI. The local speech worker runs with MLX on Apple Silicon, or with PyTorch on CPU, CUDA or ROCm. Native Windows setup is not covered by this quick start; use a Linux environment for this path and check each tool’s requirements.
+%product% runs on macOS and on Windows. On Windows it runs best natively, in Git Bash; WSL2 works too, but more slowly. Linux is experimental: JavaScript packages are checked on Linux CI, but a whole production has not been made there yet. The local speech worker runs with MLX on Apple Silicon, or with PyTorch on CPU, CUDA or ROCm. Check each optional tool’s own requirements.
 :::
 
 ## 2. Install the workspace
