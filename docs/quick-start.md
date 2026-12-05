@@ -30,7 +30,7 @@ winget install Gyan.FFmpeg
 Follow the [mise shell activation instructions](https://mise.jdx.dev/getting-started.html#activate-mise) before continuing. Already managing runtimes? Match `mise.toml`: Node 22, Bun 1.2.0, and Python 3.12 if you use the local voice worker.
 
 ::: info Platform expectations
-%product% runs on macOS and on Windows. On Windows it runs best natively, in Git Bash; WSL2 works too, but more slowly. Linux is experimental: JavaScript packages are checked on Linux CI, but a whole production has not been made there yet. The local speech worker runs with MLX on Apple Silicon, or with PyTorch on CPU, CUDA or ROCm. Check each optional tool’s own requirements.
+The one-line installer and the first render are measured on GitHub’s machines: they pass on macOS (Apple Silicon and Intel), on Linux (x64 and arm64) and on Windows x64 in Git Bash, with mise and FFmpeg from winget too. That check does not make a whole production, and WSL2 is not measured ([what is measured](./install#alpha-install-sergio)). The local speech worker runs with MLX on Apple Silicon, or with PyTorch on CPU, CUDA or ROCm. Check each optional tool’s own requirements.
 :::
 
 ## 2. Install the workspace
