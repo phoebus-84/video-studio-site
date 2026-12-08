@@ -1,8 +1,8 @@
-> Imported studio reference, based on [8cb232d](https://github.com/phoebus-84/sergio/tree/8cb232de225ae293cc8febbf78c95e53506afecd). This is a versioned snapshot, not a live dependency. [Update policy](/site-maintenance#technical-reference-snapshot).
+> Imported studio reference, based on [3a6bc98](https://github.com/phoebus-84/sergio/tree/3a6bc98cb6ad630172e13975e64d0629cf907555). This is a versioned snapshot, not a live dependency. [Update policy](/site-maintenance#technical-reference-snapshot).
 
 # Identity, revisions, hashes, and provenance
 
-Canonical definitions live in [`schemas/v1alpha1/identity.schema.json`](https://github.com/phoebus-84/sergio/blob/8cb232de225ae293cc8febbf78c95e53506afecd/studio/contracts/schemas/v1alpha1/identity.schema.json).
+Canonical definitions live in [`schemas/v1alpha1/identity.schema.json`](https://github.com/phoebus-84/sergio/blob/3a6bc98cb6ad630172e13975e64d0629cf907555/studio/contracts/schemas/v1alpha1/identity.schema.json).
 
 ## Stable identity versus names
 
