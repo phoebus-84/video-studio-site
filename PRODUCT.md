@@ -26,6 +26,7 @@ Independent VitePress website in its own Git repository, using Node 22 and npm. 
 
 - Packages cover graphics, archive media, audio edits, speech, generated imagery, 3D models with their rigs, motion and filmed shots, music written as code, Blender and composition.
 - Optional capabilities require their own software, hardware, authentication or provider fees. Local MLX speech requires Apple Silicon.
+- Which systems Sergio runs on is stated only from measured runs (the studio's *Install on each system* workflow, or a run whose numbers are recorded), never from reports or impressions, the operator's included (operator, 5 December 2026). A system that has not been measured is described as not measured, neither as supported nor as unsupported.
 - Only the operator grants production approvals. Agents request them.
 - Generated production media is never committed to git. Website derivatives remain ignored and are prepared explicitly from selected sources.
 - Preserve technical documentation in the application; import only explicit, versioned reference snapshots into this website. Never add workspace or sibling-checkout build dependencies.

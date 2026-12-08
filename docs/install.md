@@ -1,4 +1,4 @@
-> Imported studio reference, based on [8cb232d](https://github.com/phoebus-84/sergio/tree/8cb232de225ae293cc8febbf78c95e53506afecd). This is a versioned snapshot, not a live dependency. [Update policy](/site-maintenance#technical-reference-snapshot).
+> Imported studio reference, based on [3a6bc98](https://github.com/phoebus-84/sergio/tree/3a6bc98cb6ad630172e13975e64d0629cf907555). This is a versioned snapshot, not a live dependency. [Update policy](/site-maintenance#technical-reference-snapshot).
 
 # Install and composition
 
@@ -12,14 +12,25 @@ a **studio folder** of yours somewhere else: the checkout is where Sergio is
 developed, the studio folder is where it makes films. The agent in the studio
 folder is Sergio, with its tools and skills; a session in the checkout is not.
 
-| System | Status |
+| System | Install and first render |
 |---|---|
-| macOS on Apple Silicon | tried: where Sergio is made and used |
-| macOS on Intel | should work, not tried |
-| Linux (x86_64, arm64) | experimental: the tests run there, a whole production has not been made there yet |
-| Windows | not supported (WSL2 not tried) |
+| macOS, Apple Silicon | pass |
+| macOS, Intel | pass |
+| Windows x64, in Git Bash | pass |
+| Linux x64 and arm64 | pass |
+| Windows, in WSL2 | not measured |
 
-One line installs it:
+What the table measures: the *Install on each system* workflow
+([.github/workflows/install-systems.yml](https://github.com/phoebus-84/sergio/blob/main/.github/workflows/install-systems.yml))
+runs the one-line installer on GitHub's machines, then renders the first
+six-second title twice and checks it (`bun run demo:render`). On macOS,
+Linux x64 and Windows it does so both with Node and Bun already installed
+and with mise (on Windows, mise and FFmpeg from winget). It does not make a
+whole production: Blender, local speech and the generation services are not
+part of it.
+
+One line installs it (on Windows, in Git Bash, which comes with
+[Git for Windows](https://git-scm.com/downloads/win)):
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/phoebus-84/sergio/main/install.sh | sh
@@ -182,7 +193,7 @@ Composition writes **`composed.json`**, the answer to "what is actually wired
 here?" — the active components, which capability each provides, and what is
 missing at composition time. Blender tools enforce their selected binding; older
 agent/gateway paths are not yet uniformly composition-driven (see
-[harness review](https://github.com/phoebus-84/sergio/blob/8cb232de225ae293cc8febbf78c95e53506afecd/docs/harness-review.md)). `doctor` rechecks live requirements rather
+[harness review](https://github.com/phoebus-84/sergio/blob/3a6bc98cb6ad630172e13975e64d0629cf907555/docs/harness-review.md)). `doctor` rechecks live requirements rather
 than trusting the stored readiness snapshot.
 
 Two rules it will not break:

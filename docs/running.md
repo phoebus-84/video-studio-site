@@ -1,4 +1,4 @@
-> Imported studio reference, based on [8cb232d](https://github.com/phoebus-84/sergio/tree/8cb232de225ae293cc8febbf78c95e53506afecd). This is a versioned snapshot, not a live dependency. [Update policy](/site-maintenance#technical-reference-snapshot).
+> Imported studio reference, based on [3a6bc98](https://github.com/phoebus-84/sergio/tree/3a6bc98cb6ad630172e13975e64d0629cf907555). This is a versioned snapshot, not a live dependency. [Update policy](/site-maintenance#technical-reference-snapshot).
 
 # Running the agent
 
@@ -779,7 +779,7 @@ depth, a Gaussian splat, a GLB mesh, and views along a camera path.
 > **Written from Atlas's documentation, run against the service once.**
 > Posing, a draft splat and a mesh ran on 2026-11-29; views, a refined splat
 > and cancelling a job have not, and a tool says so when it does one of
-> them. Start with a draft, and read [the notes](https://github.com/phoebus-84/sergio/blob/8cb232de225ae293cc8febbf78c95e53506afecd/docs/notes/worldlabs-atlas-api.md)
+> them. Start with a draft, and read [the notes](https://github.com/phoebus-84/sergio/blob/3a6bc98cb6ad630172e13975e64d0629cf907555/docs/notes/worldlabs-atlas-api.md)
 > first.
 
 | | |

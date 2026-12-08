@@ -1,4 +1,4 @@
-> Imported studio reference, based on [8cb232d](https://github.com/phoebus-84/sergio/tree/8cb232de225ae293cc8febbf78c95e53506afecd). This is a versioned snapshot, not a live dependency. [Update policy](/site-maintenance#technical-reference-snapshot).
+> Imported studio reference, based on [3a6bc98](https://github.com/phoebus-84/sergio/tree/3a6bc98cb6ad630172e13975e64d0629cf907555). This is a versioned snapshot, not a live dependency. [Update policy](/site-maintenance#technical-reference-snapshot).
 
 # Repository layout
 
@@ -29,7 +29,7 @@ So the rule is one-directional:
 dependency, a `@studio/*` import, or any workspace reaching into another by
 relative path. See [ADR-0032](./adr/0032-single-repository-with-reusable-packages.md).
 
-Every workspace, one line each, with the entry points: the [code map](https://github.com/phoebus-84/sergio/blob/8cb232de225ae293cc8febbf78c95e53506afecd/docs/map.md).
+Every workspace, one line each, with the entry points: the [code map](https://github.com/phoebus-84/sergio/blob/3a6bc98cb6ad630172e13975e64d0629cf907555/docs/map.md).
 
 ## Where does my code go?
 
